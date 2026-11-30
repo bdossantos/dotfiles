@@ -2,6 +2,6 @@ theme = "dracula"
 window-padding-x = 2,4
 shell-integration-features = cursor,sudo,title,no-ssh-env,no-ssh-terminfo,path
 
-# Left Option sends Alt (zellij Alt+h/j/k/l/n bindings, readline, nvim), the
-# right one keeps typing special characters (@ # { } [ ] | on AZERTY)
-macos-option-as-alt = left
+# Keep Option keys native so AZERTY symbols (| { } [ ] \ ~) work with either
+# Option key (zellij bindings use the Ctrl+a prefix instead of Alt)
+macos-option-as-alt = false
