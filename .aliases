@@ -107,9 +107,6 @@ alias copilot='gh copilot'
 alias gcs='gh copilot suggest'
 alias gce='gh copilot explain'
 
-# Can I haz `timeout` ?
-hash gtimeout &>/dev/null && alias timeout='gtimeout'
-
 # Override ls alias from common-aliases plugin
 if command -v eza &>/dev/null; then
   alias l='eza -lbF --git'
@@ -153,6 +150,7 @@ unset _gnu _gnu_pkg _gnu_cmd _gnu_alias _gnu_bin _mise_installs
 if command -v coreutils &>/dev/null; then
   gdate() { coreutils date "$@"; }
   gshuf() { coreutils shuf "$@"; }
+  gtimeout() { coreutils timeout "$@"; }
 fi
 
 # Shuf

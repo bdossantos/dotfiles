@@ -126,7 +126,9 @@ admin account, or from the vendor.
 GNU tools whose commands macOS also provides (`sed`, `awk`, `find`, `xargs`,
 `make`) are excluded from the mise shims (`[settings.shims]` in
 `.config/mise/config.toml`) and exposed as `gsed`, `gawk`, `gfind`, `gxargs`
-and `gmake` in `.aliases`. `gdate` and `gshuf` come from uutils coreutils.
+and `gmake` in `.aliases`. `gdate`, `gshuf` and `gtimeout` come from uutils
+coreutils (`bin/timeout` also exposes `timeout` on `PATH` for non-interactive
+shells and scripts).
 
 
 ### Supply-chain safeguards

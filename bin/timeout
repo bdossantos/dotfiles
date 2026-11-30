@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+#
+# Wrapper for `timeout` backed by uutils coreutils (installed via mise).
+# macOS does not ship a native `timeout` binary, and aliases/functions in
+# ~/.aliases are not available to non-interactive shells or scripts.
+
+set -o errexit
+set -o pipefail
+set -o nounset
+
+if [[ -x /usr/bin/timeout ]]; then
+  exec /usr/bin/timeout "$@"
+fi
+
+if command -v coreutils &>/dev/null; then
+  exec coreutils timeout "$@"
+fi
+
+_mise_data_dir="${MISE_DATA_DIR:-${HOME:+${HOME}/.local/share/mise}}"
+_mise_coreutils="${_mise_data_dir:+${_mise_data_dir}/shims/coreutils}"
+if [[ -n "${_mise_coreutils}" && -x "${_mise_coreutils}" ]]; then
+  exec "${_mise_coreutils}" timeout "$@"
+fi
+
+if command -v gtimeout &>/dev/null; then
+  exec gtimeout "$@"
+fi
+
+echo 'timeout: coreutils not found in PATH (install via mise)' >&2
+exit 127
