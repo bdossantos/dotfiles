@@ -16,6 +16,9 @@ success_symbol = "[\\$](bold #50fa7b)"
 [cmd_duration]
 style = "bold #f1fa8c"
 
+[conda]
+disabled = true
+
 [directory]
 style = "bold #50fa7b"
 
