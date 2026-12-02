@@ -210,6 +210,10 @@ checksum = "sha256:4d3c5c529f490fc5b8bd30fc589b500643cc74771f41c13be65c00c0b0381
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/libcxx-23.1.6-hc645fd0_0.conda"
 checksum = "sha256:822b2a88313977594230b7be745324e4c50293a35cf9244bb19ecc9c2c385288"
 
+[conda-packages.macos-arm64."libcxx-23.1.7-hc645fd0_0"]
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/libcxx-23.1.7-hc645fd0_0.conda"
+checksum = "sha256:16f8f5fff8f2c67b46309dff79388bcb0967790dca51204cf4e862bad80e0964"
+
 [conda-packages.macos-arm64."libedit-3.1.20260512-pl5321h26f1114_0"]
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/libedit-3.1.20260512-pl5321h26f1114_0.conda"
 checksum = "sha256:5692a969e49b200c7874d1e869d281753361980b2ecfe9191b571d7e550f8b92"
@@ -407,23 +411,23 @@ url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-aarch64
 url_api = "https://api.github.com/repos/ast-grep/ast-grep/releases/assets/753396910"
 
 [[tools.aws-cli]]
-version = "2.41.2"
+version = "2.42.3"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools.aws-cli."platforms.linux-x64"]
-checksum = "sha256:2db6f80635cf554a506f3b3c1d070937b87526193fb37e0ac80c8705398219da"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.41.2.zip"
+checksum = "sha256:09a4a71458061ce4e6e8c1ddbeb5d128c219ef7c9906b7b92c3b542944c025c8"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.3.zip"
 
 [tools.aws-cli."platforms.macos-arm64"]
-checksum = "sha256:be48f98304bd7b043921a561ce2c323c81997381ccacfca3969a6dcf86a70e03"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.41.2.pkg"
+checksum = "sha256:d98091b3a3d170fa7f9e24c5594a9664aff6dbf048cdd588bfe043e27b3ad239"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.42.3.pkg"
 
 [[tools.azure-cli]]
 version = "2.93.0"
 backend = "pypi:azure-cli"
 specifiers = ["latest"]
-uv = { path = "locks/azure-cli/2.93.0~a837e014", digest = "sha256:bcc190becd5f6794c6d0bdb5a4e001778fe7884b1e212415a9f28b2512a59f1c" }
+uv = { path = "locks/azure-cli/2.93.0~a837e014", digest = "sha256:e109490c2e66553bb9600728515e9ab1b322322ccd57abe76d8b7599b6ec7ce5" }
 
 [tools.azure-cli.options]
 dependency_prereleases = "allow"
@@ -647,7 +651,7 @@ conda_deps = [
 ]
 
 [[tools."conda:gawk"]]
-version = "5.4.1"
+version = "5.4.2"
 backend = "conda:gawk"
 specifiers = ["latest"]
 
@@ -655,35 +659,35 @@ specifiers = ["latest"]
 channel = "conda-forge"
 
 [tools."conda:gawk"."platforms.linux-x64"]
-checksum = "sha256:5608a43f97a56d3242dd8bc1ea4c09c40fa99c4a48e339eef58682fd56afd645"
-url = "https://conda.anaconda.org/conda-forge/linux-64/gawk-5.4.1-h3da4d68_2.conda"
+checksum = "sha256:7b77898f2fd22af9fa3e6aa58f5e2b29d742519f1794f3f53a418b62d1e8a13f"
+url = "https://conda.anaconda.org/conda-forge/linux-64/gawk-5.4.2-h3da4d68_0.conda"
 conda_deps = [
     "gmp-6.3.0-hfd2156b_3",
     "mpfr-4.2.2-ha2cb11d_1",
+    "readline-8.3-hd6e31c0_1",
     "libasprintf-1.0-h0e23cf9_1",
     "libgettextpo-1.0-h0e23cf9_1",
-    "readline-8.3-hd6e31c0_1",
     "libgcc-16.2.0-ha9f2e26_7",
     "libstdcxx-16.2.0-h934c35e_7",
     "_openmp_mutex-4.5-20_gnu",
     "libgomp-16.2.0-he0feb66_7",
-    "libiconv-1.18-h0cb94f2_3",
     "ncurses-6.6-hdb14827_1",
+    "libiconv-1.18-h0cb94f2_3",
 ]
 
 [tools."conda:gawk"."platforms.macos-arm64"]
-checksum = "sha256:131d9ed7ace377646cd694cdcd3b5ce7116e47fa9d6faaebcb145fef72ce1421"
-url = "https://conda.anaconda.org/conda-forge/osx-arm64/gawk-5.4.1-hc0096bb_2.conda"
+checksum = "sha256:dc498473fd0dfedba86ed60365d3b342dd8eb5ef161236cf3f9fb89c09d4b971"
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/gawk-5.4.2-he819f11_0.conda"
 conda_deps = [
     "gmp-6.3.0-hf5e55b1_3",
     "mpfr-4.2.2-h72846b0_1",
+    "readline-8.3-h8b90a29_1",
     "libintl-1.0-hae62183_1",
     "libgettextpo-1.0-hae62183_1",
     "libasprintf-1.0-hae62183_1",
-    "readline-8.3-h8b90a29_1",
-    "libcxx-23.1.6-hc645fd0_0",
-    "libiconv-1.18-he4c29f2_3",
+    "libcxx-23.1.7-hc645fd0_0",
     "ncurses-6.6-he64c551_1",
+    "libiconv-1.18-he4c29f2_3",
 ]
 
 [[tools."conda:luarocks"]]
@@ -923,7 +927,7 @@ url = "https://conda.anaconda.org/conda-forge/osx-arm64/tree-2.3.2-h84a0fba_0.co
 conda_deps = []
 
 [[tools."conda:universal-ctags"]]
-version = "6.2.20261108.0"
+version = "6.2.20261122.0"
 backend = "conda:universal-ctags"
 specifiers = ["latest"]
 
@@ -931,40 +935,40 @@ specifiers = ["latest"]
 channel = "conda-forge"
 
 [tools."conda:universal-ctags"."platforms.linux-x64"]
-checksum = "sha256:45dbaeb9e7a6407c46cdcb26c066f90fb3905d76d496219c3e153b3b41a1a21b"
-url = "https://conda.anaconda.org/conda-forge/linux-64/universal-ctags-6.2.20261108.0-hd0aee05_1.conda"
+checksum = "sha256:36e3f60b32280f62122256a35d10d32fecfc1fbd55b06205f8a657d8e056a761"
+url = "https://conda.anaconda.org/conda-forge/linux-64/universal-ctags-6.2.20261122.0-hd0aee05_0.conda"
 conda_deps = [
     "jansson-2.15.1-h280c20c_0",
     "pcre2-10.49-h8b3dc9c_0",
-    "libstdcxx-16.2.0-h934c35e_7",
+    "libseccomp-2.6.2-h7cc23a3_0",
     "libgcc-16.2.0-ha9f2e26_7",
+    "libstdcxx-16.2.0-h934c35e_7",
     "libxml2-2.15.4-he62e462_2",
     "libxml2-16-2.15.4-h8e18bcb_2",
-    "libseccomp-2.6.2-h7cc23a3_0",
     "libiconv-1.18-h0cb94f2_3",
     "yaml-0.2.7-hebe6cf0_0",
     "_openmp_mutex-4.5-20_gnu",
     "libgomp-16.2.0-he0feb66_7",
-    "libzlib-1.3.2-h25fd6f3_3",
-    "bzip2-1.0.8-hda65f42_10",
     "liblzma-5.8.3-hb03c661_1",
+    "libzlib-1.3.2-h25fd6f3_3",
     "icu-79.1-py314hb486520_0",
+    "bzip2-1.0.8-hda65f42_10",
 ]
 
 [tools."conda:universal-ctags"."platforms.macos-arm64"]
-checksum = "sha256:e1356fd9b3b20ad9fa359b62761ce2fc572298a0b3b952e71d2e8c02602e4a47"
-url = "https://conda.anaconda.org/conda-forge/osx-arm64/universal-ctags-6.2.20261108.0-h23d1b10_1.conda"
+checksum = "sha256:e16176ca39f2a7de5d206d5e45c1e8fba086afed5e7929017dd5d93f87e8c753"
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/universal-ctags-6.2.20261122.0-h23d1b10_0.conda"
 conda_deps = [
-    "pcre2-10.49-he63d830_0",
     "jansson-2.15.1-h1a92334_0",
-    "libcxx-23.1.6-hc645fd0_0",
-    "libiconv-1.18-he4c29f2_3",
-    "yaml-0.2.7-h4c53d1a_0",
+    "pcre2-10.49-he63d830_0",
+    "libcxx-23.1.7-hc645fd0_0",
     "libxml2-2.15.4-hbf2ecac_2",
     "libxml2-16-2.15.4-h01de95e_2",
+    "libiconv-1.18-he4c29f2_3",
+    "yaml-0.2.7-h4c53d1a_0",
+    "liblzma-5.8.3-h8088a28_1",
     "libzlib-1.3.2-h8088a28_3",
     "bzip2-1.0.8-h4e30115_10",
-    "liblzma-5.8.3-h8088a28_1",
 ]
 
 [[tools."conda:watch"]]
@@ -1097,17 +1101,17 @@ url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-darw
 url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590797"
 
 [[tools.gcloud]]
-version = "594.0.0"
+version = "594.0.1"
 backend = "vfox:jdx/vfox-gcloud"
 specifiers = ["latest"]
 
 [tools.gcloud."platforms.linux-x64"]
-checksum = "sha256:dcafb57eefb7254f9fcd34247f09549f3bd7fd7453d28add3b5c961ceb9e6be0"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.0-linux-x86_64.tar.gz"
+checksum = "sha256:5f8cd9fade09784bde9e15dcfac29736e1a8041e43e5e6a2d8e5f12fd28a828b"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-linux-x86_64.tar.gz"
 
 [tools.gcloud."platforms.macos-arm64"]
-checksum = "sha256:fc01d5a31927191c1dfb82bb971ce0f9b73ed0ece16a5f8208e5d88b4c5baa57"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.0-darwin-arm.tar.gz"
+checksum = "sha256:59946bbb55612b3c77f1facabda2173fcd7b48fe9131e8a111a77702215e8fc2"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-darwin-arm.tar.gz"
 
 [[tools.gh]]
 version = "2.105.0"
@@ -1298,21 +1302,21 @@ checksum = "sha256:2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb
 url = "https://www.lua.org/ftp/lua-5.4.9.tar.gz"
 
 [[tools.miller]]
-version = "6.22.0"
+version = "6.23.0"
 backend = "aqua:johnkerl/miller"
 specifiers = ["latest"]
 
 [tools.miller."platforms.linux-x64"]
-checksum = "sha256:0551f8696e8f42dae1c67c782bbe04e0589e718268722fa98561e2566e4623b8"
+checksum = "sha256:3d9b22ee1269b46c864ffc64e5696abe3352a7f91530bb01be51967a4ceeeac3"
 checksum_source = "mise-versions"
-url = "https://github.com/johnkerl/miller/releases/download/v6.22.0/miller-6.22.0-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/johnkerl/miller/releases/assets/589277832"
+url = "https://github.com/johnkerl/miller/releases/download/v6.23.0/miller-6.23.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/johnkerl/miller/releases/assets/780650165"
 
 [tools.miller."platforms.macos-arm64"]
-checksum = "sha256:b99af86bf902c4fd269c28ec4142111dc27815b3ae63801baceaa001d09b9fd7"
+checksum = "sha256:b91a8daafface9c1c4f93f82c3daa32c5db44001cce83c9aa4ea0ed56e46041d"
 checksum_source = "mise-versions"
-url = "https://github.com/johnkerl/miller/releases/download/v6.22.0/miller-6.22.0-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/johnkerl/miller/releases/assets/589277818"
+url = "https://github.com/johnkerl/miller/releases/download/v6.23.0/miller-6.23.0-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/johnkerl/miller/releases/assets/780650290"
 
 [[tools.neovim]]
 version = "0.12.6"
@@ -1426,21 +1430,21 @@ url = "https://github.com/astral-sh/python-build-standalone/releases/download/20
 provenance = "github-attestations"
 
 [[tools.ripgrep]]
-version = "15.2.0"
+version = "16.0.0"
 backend = "aqua:BurntSushi/ripgrep"
 specifiers = ["latest"]
 
 [tools.ripgrep."platforms.linux-x64"]
-checksum = "sha256:33e15bcf1624b25cdd2a55813a47a2f95dbe126268203e76aa6a585d1e7b149c"
+checksum = "sha256:165451eaf35f977c0bd6cff1fb93e4fcce0ebd87e90a4b5e976507baf50f4a03"
 checksum_source = "mise-versions"
-url = "https://github.com/BurntSushi/ripgrep/releases/download/15.2.0/ripgrep-15.2.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/478120097"
+url = "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/780739448"
 
 [tools.ripgrep."platforms.macos-arm64"]
-checksum = "sha256:3750b2e93f37e0c692657da574d7019a101c0084da05a790c83fd335bad973e4"
+checksum = "sha256:5a145656d5067144001bfce6648767fd3254599aa736f1ffdb7fb907760b8ca1"
 checksum_source = "mise-versions"
-url = "https://github.com/BurntSushi/ripgrep/releases/download/15.2.0/ripgrep-15.2.0-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/478118851"
+url = "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/780739338"
 
 [[tools.ruby]]
 version = "3.4.13"
@@ -1601,20 +1605,20 @@ url = "https://github.com/tmux/tmux-builds/releases/download/v3.8/tmux-3.8-macos
 url_api = "https://api.github.com/repos/tmux/tmux-builds/releases/assets/721688988"
 
 [[tools.uv]]
-version = "0.13.9"
+version = "0.13.10"
 backend = "aqua:astral-sh/uv"
 specifiers = ["latest"]
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:a7fbaff2b9a271d85c1bdb540941090fd1ce011797b4abeb48e4dcd39c2471d5"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513954"
+checksum = "sha256:bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788885027"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-arm64"]
-checksum = "sha256:5aeca67f2283f75235de40d0bd9c0a5bbc5fce23b6d48b3bf9fa1b2db08382ca"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513631"
+checksum = "sha256:e419bf07533bdbf48795fc793601c834dd79db57a8c49ce8e25cfe3a8639958d"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788884643"
 provenance = "github-attestations"
 
 [[tools.vale]]
@@ -1635,21 +1639,21 @@ url = "https://github.com/vale-cli/vale/releases/download/v3.28.1/vale_3.28.1_ma
 url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/768120908"
 
 [[tools.zellij]]
-version = "0.46.0"
+version = "0.46.1"
 backend = "aqua:zellij-org/zellij"
 specifiers = ["latest"]
 
 [tools.zellij."platforms.linux-x64"]
-checksum = "sha256:0940e467f99ca57aec5a63edcad633450d49cd6f22e8a7d9c686771a0d9f86ae"
+checksum = "sha256:5bbfb977f383b78e9c3cc9342511f9a84d05f2283fb53f158737dcea2d59e2a6"
 checksum_source = "mise-versions"
-url = "https://github.com/zellij-org/zellij/releases/download/v0.46.0/zellij-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/734911871"
+url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786116478"
 
 [tools.zellij."platforms.macos-arm64"]
-checksum = "sha256:716a1c7887be83cc813900012a156a4d8e0ee1468ac56c58a299c9d8898cdc90"
+checksum = "sha256:97ace8e179b98576debd963870424cf208e1ef4fc9bd6180e3c73ff1d798087d"
 checksum_source = "mise-versions"
-url = "https://github.com/zellij-org/zellij/releases/download/v0.46.0/zellij-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/734814747"
+url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786127642"
 
 [[tools.zoxide]]
 version = "0.10.0"
