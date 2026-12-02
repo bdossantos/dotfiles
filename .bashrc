@@ -29,8 +29,6 @@ _bash_config="${HOME}/.config/bash"
 # 6. SSH agent — auto-start / attach
 [[ -r "${_bash_config}/ssh_agent.bash" ]] && source "${_bash_config}/ssh_agent.bash"
 
-unset _bash_config
-
 # Aliases and shell functions
 if [[ -f "${HOME}/.aliases" ]]; then
   source "${HOME}/.aliases"
@@ -41,8 +39,8 @@ if [[ -f "${HOME}/.extra" ]]; then
   source "${HOME}/.extra"
 fi
 
-# Auto-attach or start a zellij session (interactive local TTY, non-nested)
-if [[ $- == *i* ]] && [[ -t 0 && -t 1 ]] && [[ -z "${ZELLIJ}" ]] &&
-  [[ -z "${SSH_CONNECTION}" ]] && command -v zellij &>/dev/null; then
-  zellij attach -c 'BDS 🐑'
-fi
+# 7. Zellij — auto-attach / start a session; must stay last, it takes over the
+#    terminal (interactive local shells only, see the module)
+[[ -r "${_bash_config}/zellij.bash" ]] && source "${_bash_config}/zellij.bash"
+
+unset _bash_config

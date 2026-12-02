@@ -211,7 +211,7 @@ See also <https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.
 
 ### Bash modules
 
-`~/.bashrc` is kept intentionally thin — it sources six focused modules from
+`~/.bashrc` is kept intentionally thin — it sources seven focused modules from
 `~/.config/bash/` in a defined order:
 
 | Module | Purpose |
@@ -222,6 +222,7 @@ See also <https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.
 | `history.bash` | Prepends `history -a` to `PROMPT_COMMAND` (must run last among PROMPT_COMMAND setters) |
 | `completions.bash` | System-wide and mise-installed tab completions |
 | `ssh_agent.bash` | Auto-start / attach SSH agent and add keys |
+| `zellij.bash` | Auto-attach to (or create) a zellij session in interactive local shells, never over SSH (sourced last, after `~/.aliases` and `~/.extra`) |
 
 **Required tools:** `bash` ≥ 4 (installed by mise, `conda:bash`)
 
