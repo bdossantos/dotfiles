@@ -1,10 +1,29 @@
 TAB: menu-complete
+# Shift-Tab walks the completion menu backwards
+"\e[Z": menu-complete-backward
 set completion-ignore-case on
+# treat - and _ as equivalent when matching case-insensitively
+set completion-map-case on
 set editing-mode vi
 set show-all-if-ambiguous on
 set show-mode-in-prompt on
 set vi-cmd-mode-string \1\e[2 q\2
 set vi-ins-mode-string \1\e[1 q\2
+
+# Don't beep on ambiguous completion or failed searches
+set bell-style none
+
+# Wait only 20ms (default: 500) for the rest of a key sequence, so Esc in vi
+# mode takes effect immediately. Raise it if arrow keys misbehave over a slow
+# SSH link. (zsh's KEYTIMEOUT has no effect in bash.)
+set keyseq-timeout 20
+
+# Completing in the middle of a word doesn't duplicate its tail
+set skip-completed-text on
+
+# Edited history lines are reverted when the command is run, so they don't
+# leak into the next prompt
+set revert-all-at-newline on
 
 # Visual improvements
 set colored-stats on

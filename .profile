@@ -105,9 +105,6 @@ export PATH="$PATH:$GOPATH/bin"
 # MySQL prompt
 export MYSQL_PS1='(\D) \u@\h [\d] > '
 
-# 20ms for key sequences
-export KEYTIMEOUT=20
-
 # Setting rg as the default source for fzf
 export FZF_DEFAULT_COMMAND='rg --files --ignore-vcs --hidden'
 

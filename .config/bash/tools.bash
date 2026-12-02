@@ -33,10 +33,8 @@ if command -v gcloud &>/dev/null; then
   unset _gcloud_dir
 fi
 
-# fzf — fuzzy finder (key bindings + completion)
-if command -v fzf &>/dev/null; then
-  eval "$(fzf --bash)"
-fi
+# fzf is initialised at the end of completions.bash: its ** completion has to
+# wrap the completions registered by bash-completion, not the other way round.
 
 # nomad completion
 if command -v nomad &>/dev/null; then

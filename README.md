@@ -217,10 +217,10 @@ See also <https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.
 | Module | Purpose |
 | --- | --- |
 | `options.bash` | `shopt` flags and `set -o vi` |
-| `tools.bash` | mise, zoxide, direnv, gcloud SDK, fzf, nomad |
+| `tools.bash` | mise, zoxide, direnv, gcloud SDK, nomad |
 | `prompt.bash` | Ghostty shell integration + starship prompt (sets `PROMPT_COMMAND`) |
 | `history.bash` | Prepends `history -a` to `PROMPT_COMMAND` (must run last among PROMPT_COMMAND setters) |
-| `completions.bash` | System-wide and mise-installed tab completions |
+| `completions.bash` | System-wide, mise-installed and git tab completions, then fzf (key bindings + `**` completion, which must wrap the completions above) |
 | `ssh_agent.bash` | Auto-start / attach SSH agent and add keys |
 | `zellij.bash` | Auto-attach to (or create) a zellij session in interactive local shells, never over SSH (sourced last, after `~/.aliases` and `~/.extra`) |
 
