@@ -10,9 +10,22 @@ export PATH="$HOME/.local/share/mise/shims:$MISE_SYSTEM_BREW_PREFIX/bin:$HOME/.l
 # XDG_CONFIG_DIR
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
 
-# You may need to manually set your language environment
-export LANG='en_US.UTF-8'
-export LC_ALL='en_US.UTF-8'
+# Default locale: prefer en_US.UTF-8 when available, otherwise fall back to
+# C.UTF-8 / C. Leave LC_ALL unset so per-category overrides work and minimal
+# Linux hosts are not forced to an uninstalled locale.
+if command -v locale >/dev/null 2>&1; then
+  _available_locales="$(locale -a 2>/dev/null)"
+  if printf '%s\n' "${_available_locales}" | grep -qiE '^en_US\.utf-?8$'; then
+    export LANG='en_US.UTF-8'
+  elif printf '%s\n' "${_available_locales}" | grep -qiE '^C\.utf-?8$'; then
+    export LANG='C.UTF-8'
+  else
+    export LANG='C'
+  fi
+  unset _available_locales
+else
+  export LANG='C.UTF-8'
+fi
 
 # default editor
 export EDITOR='vim'
