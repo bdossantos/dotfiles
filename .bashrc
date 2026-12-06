@@ -16,17 +16,22 @@ _bash_config="${HOME}/.config/bash"
 #    precede prompt.bash (so mise-managed starship is on PATH) and history.bash
 [[ -r "${_bash_config}/tools.bash" ]] && source "${_bash_config}/tools.bash"
 
-# 3. Prompt — Ghostty integration + starship (sets PROMPT_COMMAND)
+# 3. Terminal title — smart OSC 2 pane/window titles inside Zellij and over SSH;
+#    must precede prompt.bash so starship preserves PROMPT_COMMAND and (on
+#    bash < 4.4) wraps the DEBUG trap instead of clobbering it
+[[ -r "${_bash_config}/title.bash" ]] && source "${_bash_config}/title.bash"
+
+# 4. Prompt — Ghostty integration + starship (sets PROMPT_COMMAND)
 [[ -r "${_bash_config}/prompt.bash" ]] && source "${_bash_config}/prompt.bash"
 
-# 4. History — prepends 'history -a' to PROMPT_COMMAND; must run after all
+# 5. History — prepends 'history -a' to PROMPT_COMMAND; must run after all
 #    other PROMPT_COMMAND setters (mise, direnv, starship, …)
 [[ -r "${_bash_config}/history.bash" ]] && source "${_bash_config}/history.bash"
 
-# 5. Tab completions (system, mise, git) — then fzf, which wraps them
+# 6. Tab completions (system, mise, git) — then fzf, which wraps them
 [[ -r "${_bash_config}/completions.bash" ]] && source "${_bash_config}/completions.bash"
 
-# 6. SSH agent — auto-start / attach
+# 7. SSH agent — auto-start / attach
 [[ -r "${_bash_config}/ssh_agent.bash" ]] && source "${_bash_config}/ssh_agent.bash"
 
 # Aliases and shell functions
@@ -39,7 +44,7 @@ if [[ -f "${HOME}/.extra" ]]; then
   source "${HOME}/.extra"
 fi
 
-# 7. Zellij — auto-attach / start a session; must stay last, it takes over the
+# 8. Zellij — auto-attach / start a session; must stay last, it takes over the
 #    terminal (interactive local shells only, see the module)
 [[ -r "${_bash_config}/zellij.bash" ]] && source "${_bash_config}/zellij.bash"
 
