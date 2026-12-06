@@ -61,7 +61,8 @@ keybinds {
     }
 }
 
-pane_frames false
+pane_frames true
+pane_frame_style "titles"
 default_mode "normal"
 on_force_close "detach"
 copy_on_select false
