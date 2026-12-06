@@ -21,8 +21,9 @@ _term_title_out=""
 _term_title_arg=""
 _term_title_arg_idx=0
 
-# Sanitize, optionally prefix with SSH short hostname, truncate, and emit OSC 2.
-_term_title_emit() {
+# Sanitize, optionally prefix with SSH short hostname, and truncate into
+# $_term_title_out. Returns 1 if empty after sanitization.
+_term_title_prepare() {
   local title="$1"
   local max_len="${_term_title_max_len}"
 
@@ -30,7 +31,7 @@ _term_title_emit() {
   title="${title//[[:cntrl:]]/ }"
   title="${title#"${title%%[![:space:]]*}"}"
   title="${title%"${title##*[![:space:]]}"}"
-  [[ -n "$title" ]] || return 0
+  [[ -n "$title" ]] || return 1
 
   if [[ -n "${SSH_CONNECTION:-}" ]]; then
     local host="${HOSTNAME%%.*}"
@@ -41,7 +42,14 @@ _term_title_emit() {
     title="${title:0:max_len-3}..."
   fi
 
-  printf '\033]2;%s\007' "$title"
+  _term_title_out="$title"
+}
+
+# Emit OSC 2 to the controlling terminal so redirected command stdout is never
+# corrupted. Silently skips emission when no controlling terminal is available.
+_term_title_emit() {
+  _term_title_prepare "$1" || return 0
+  { printf '\033]2;%s\007' "$_term_title_out" >/dev/tty; } 2>/dev/null || return 0
 }
 
 # Format a compact idle label for $PWD into $_term_title_out (zero forks).
@@ -259,6 +267,7 @@ _term_title_format_cmd() {
   ((n > 0)) || return 1
 
   local idx=0 prefix="" last_wrapper="" tok prog
+  local watch_exec=0 saw_watch=0 watch_cmd="" j=0
 
   # Unwrap leading env assignments and transparent wrapper commands.
   while ((idx < n)); do
@@ -281,7 +290,10 @@ _term_title_format_cmd() {
               ((idx++))
               break
               ;;
-            -C | -D | -g | -h | -p | -R | -r | -T | -t | -U | -u)
+            -C | -D | -g | -h | -p | -R | -r | -T | -t | -U | -u | \
+              --chdir | --close-from | --group | --host | --prompt | \
+              --chroot | --role | --command-timeout | --type | \
+              --other-user | --user)
               ((idx += 2))
               ;;
             -*)
@@ -305,8 +317,17 @@ _term_title_format_cmd() {
               ((idx++))
               break
               ;;
-            -u | -C | -S | --unset | --chdir)
+            -u | -C | --unset | --chdir)
               ((idx += 2))
+              ;;
+            -S | --split-string)
+              ((idx += 2))
+              _term_title_out="${prefix}env"
+              return 0
+              ;;
+            -S* | --split-string=*)
+              _term_title_out="${prefix}env"
+              return 0
               ;;
             -*)
               ((idx++))
@@ -371,19 +392,57 @@ _term_title_format_cmd() {
         ((idx < n)) && ((idx++))
         ;;
       watch)
+        if ((saw_watch)); then
+          _term_title_out="watch"
+          return 0
+        fi
+        saw_watch=1
+        watch_exec=0
+        watch_cmd=""
         prefix="watch "
         ((idx++))
         while ((idx < n)); do
           tok="${_term_title_tokens[idx]}"
           case "$tok" in
-            -n | --interval) ((idx += 2)) ;;
-            -*) ((idx++)) ;;
-            *) break ;;
+            --)
+              ((idx++))
+              break
+              ;;
+            -n | --interval | -q | --equexit)
+              ((idx += 2))
+              ;;
+            -x | --exec)
+              watch_exec=1
+              ((idx++))
+              ;;
+            -*)
+              ((idx++))
+              ;;
+            *)
+              break
+              ;;
           esac
         done
-        # Handle quoted watch commands such as: watch -n 2 'kubectl get pods'
-        if ((idx == n - 1)) && [[ "${_term_title_tokens[idx]}" == *" "* ]]; then
-          _term_title_tokenize "${_term_title_tokens[idx]}"
+        if ((idx >= n)); then
+          _term_title_out="watch"
+          return 0
+        fi
+        # Without -x/--exec, watch joins all remaining arguments with spaces
+        # and runs them via sh -c. Re-parse the complete watched command so
+        # quoted segments like `watch 'curl -u a:b' https://...` still go
+        # through unwrapping and redaction; bail to "watch" when ambiguous.
+        if ((! watch_exec)); then
+          for ((j = idx; j < n; j++)); do
+            ((j > idx)) && watch_cmd+=" "
+            watch_cmd+="${_term_title_tokens[j]}"
+          done
+          case "$watch_cmd" in
+            *";"* | *"|"* | *"&"* | *'`'* | *'$'* | *"\\"* | *"("* | *")"*)
+              _term_title_out="watch"
+              return 0
+              ;;
+          esac
+          _term_title_tokenize "$watch_cmd"
           idx=0
           n="${#_term_title_tokens[@]}"
         fi
@@ -402,7 +461,17 @@ _term_title_format_cmd() {
     return 1
   fi
 
-  prog="${_term_title_tokens[idx]##*/}"
+  tok="${_term_title_tokens[idx]}"
+  # Never treat an unparsed multi-word string as an executable name.
+  if [[ "$tok" == *[[:space:]]* ]] && [[ ! -x "$tok" ]]; then
+    if [[ -n "$prefix" ]]; then
+      _term_title_out="${prefix% }"
+      return 0
+    fi
+    return 1
+  fi
+
+  prog="${tok##*/}"
   ((idx++))
 
   # Normalize aliases/wrappers to their canonical names.
@@ -411,18 +480,21 @@ _term_title_format_cmd() {
     gmake) prog="make" ;;
   esac
 
-  # Skip instant/trivial shell builtins and directory/listing noise.
-  case "$prog" in
-    cd | z | zi | pushd | popd | pwd | clear | cls | ls | eza | ll | la | l | lt | \
-      true | false | : | echo | printf | export | unset | alias | unalias | \
-      type | which | history | jobs | bg | fg | exit | logout | return | \
-      source | . | set | shopt | eval | read | hash)
-      return 1
-      ;;
-  esac
+  # Skip instant/trivial shell builtins and directory/listing noise
+  # (unless wrapped in `watch`, which runs continuously).
+  if [[ -z "$prefix" ]]; then
+    case "$prog" in
+      cd | z | zi | pushd | popd | pwd | clear | cls | ls | eza | ll | la | l | lt | \
+        true | false | : | echo | printf | export | unset | alias | unalias | \
+        type | which | history | jobs | bg | fg | exit | logout | return | \
+        source | . | set | shopt | eval | read | hash)
+        return 1
+        ;;
+    esac
+  fi
 
   local sub="" sub2="" target="" title="" val_flags=""
-  local j=0 remote="" short="" mod="" ctx=""
+  local remote="" short="" mod="" ctx=""
 
   case "$prog" in
     ssh | mosh)
@@ -456,7 +528,7 @@ _term_title_format_cmd() {
       ;;
 
     kubectl)
-      val_flags="-n|--namespace|--context|--kubeconfig|--cluster|--user|-s|--server|--as|--as-group|--token|-o|--output|-l|--selector|-c|--container|--since|--tail"
+      val_flags="-n|--namespace|--context|--kubeconfig|--cluster|--user|-s|--server|--as|--as-group|--as-uid|--token|--username|--password|--client-certificate|--client-key|--certificate-authority|--tls-server-name|-o|--output|-l|--selector|-c|--container|--since|--tail"
       if _term_title_first_arg "$idx" "$val_flags"; then
         sub="$_term_title_arg"
         case "$sub" in
@@ -480,7 +552,7 @@ _term_title_format_cmd() {
       ;;
 
     helm)
-      val_flags="-n|--namespace|--kube-context|--kubeconfig|--kube-apiserver|--kube-token|-f|--values|--set|--set-string|--set-file|--version|--repo|-o|--output"
+      val_flags="-n|--namespace|--kube-context|--kubeconfig|--kube-apiserver|--kube-token|--kube-ca-file|--kube-as-user|--kube-as-group|--username|--password|--ca-file|--cert-file|--key-file|--registry-config|--repository-cache|--repository-config|-f|--values|--set|--set-string|--set-file|--version|--repo|-o|--output"
       if _term_title_first_arg "$idx" "$val_flags"; then
         sub="$_term_title_arg"
         if _term_title_first_arg "$((_term_title_arg_idx + 1))" "$val_flags"; then
@@ -536,7 +608,7 @@ _term_title_format_cmd() {
       ;;
 
     docker | podman)
-      val_flags="-H|--host|-c|--context|--config|-l|--log-level"
+      val_flags="-H|--host|-c|--context|--config|-l|--log-level|--tlscacert|--tlscert|--tlskey"
       if _term_title_first_arg "$idx" "$val_flags"; then
         sub="$_term_title_arg"
         case "$sub" in
@@ -606,16 +678,31 @@ _term_title_format_cmd() {
       fi
       ;;
 
-    gh | nomad)
-      if _term_title_first_arg "$idx"; then
+    gh)
+      val_flags="-R|--repo|-H|--hostname|--jq|-q|-t|--template|--json"
+      if _term_title_first_arg "$idx" "$val_flags"; then
         sub="$_term_title_arg"
-        if _term_title_first_arg "$((_term_title_arg_idx + 1))"; then
-          title="${prog} ${sub} ${_term_title_arg}"
+        if _term_title_first_arg "$((_term_title_arg_idx + 1))" "$val_flags"; then
+          title="gh ${sub} ${_term_title_arg}"
         else
-          title="${prog} ${sub}"
+          title="gh ${sub}"
         fi
       else
-        title="$prog"
+        title="gh"
+      fi
+      ;;
+
+    nomad)
+      val_flags="-token|-address|-region|-namespace|-ca-cert|-ca-path|-client-cert|-client-key|-tls-server-name|-http-auth|-format|-t"
+      if _term_title_first_arg "$idx" "$val_flags"; then
+        sub="$_term_title_arg"
+        if _term_title_first_arg "$((_term_title_arg_idx + 1))" "$val_flags"; then
+          title="nomad ${sub} ${_term_title_arg}"
+        else
+          title="nomad ${sub}"
+        fi
+      else
+        title="nomad"
       fi
       ;;
 
@@ -650,7 +737,7 @@ _term_title_format_cmd() {
       ;;
 
     aws | az | gcloud)
-      val_flags="--profile|--region|--output|--endpoint-url|--color|--subscription|-o|--query|--project|--configuration|--account|--format|--verbosity"
+      val_flags="--profile|--region|--output|--endpoint-url|--color|--ca-bundle|--subscription|-o|--query|--project|--configuration|--account|--format|--verbosity|--impersonate-service-account|--access-token-file"
       if _term_title_first_arg "$idx" "$val_flags"; then
         sub="$_term_title_arg"
         if _term_title_first_arg "$((_term_title_arg_idx + 1))" "$val_flags"; then
@@ -664,7 +751,7 @@ _term_title_format_cmd() {
       ;;
 
     ansible-playbook | ansible)
-      val_flags="-i|--inventory|-l|--limit|-t|--tags|--skip-tags|-e|--extra-vars|-u|--user|--private-key|-f|--forks|--vault-password-file|--become-user"
+      val_flags="-i|--inventory|-l|--limit|-t|--tags|--skip-tags|-e|--extra-vars|-u|--user|--private-key|-f|--forks|--vault-password-file|--vault-id|--become-user|--become-password-file|--connection-password-file|-c|--connection|-M|--module-path"
       if _term_title_first_arg "$idx" "$val_flags"; then
         if [[ "$prog" == "ansible-playbook" ]]; then
           _term_title_basename "$_term_title_arg"
@@ -797,30 +884,27 @@ _term_title_format_cmd() {
       title="$prog"
       ;;
 
-    # Secret-sensitive commands: expose at most a safe top-level subcommand.
-    vault | op | openssl)
-      if _term_title_first_arg "$idx"; then
-        title="${prog} ${_term_title_arg}"
-      else
-        title="$prog"
-      fi
-      ;;
-
-    sops | gpg | gpg2 | pass | ssh-add | passwd | htpasswd | age | curl | wget)
+    # Secret-sensitive commands: emit only the executable name so global flags
+    # (e.g. `op --session TOKEN ...`) or arguments can never expose secrets.
+    vault | op | openssl | sops | gpg | gpg2 | pass | ssh-add | passwd | \
+      htpasswd | age | curl | wget)
       title="$prog"
       ;;
 
     *)
-      if _term_title_first_arg "$idx" "" 1; then
-        target="$_term_title_arg"
-        if [[ "$target" == *://* ]]; then
-          title="$prog"
-        else
+      # Only include an immediate plain positional argument for unknown
+      # commands: skipping unknown flags could expose a secret flag value
+      # (e.g. `mycli --token SECRET run`).
+      if ((idx < n)); then
+        target="${_term_title_tokens[idx]}"
+        if [[ "$target" != -* && "$target" != [A-Za-z_]*=* && "$target" != *://* && "$target" != *:* ]]; then
           [[ "$target" == */* ]] && {
             _term_title_basename "$target"
             target="$_term_title_arg"
           }
           title="${prog} ${target}"
+        else
+          title="$prog"
         fi
       else
         title="$prog"
