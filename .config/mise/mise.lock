@@ -1036,6 +1036,19 @@ conda_deps = [
     "libiconv-1.18-he4c29f2_3",
 ]
 
+[[tools.consul]]
+version = "2.1.0"
+backend = "aqua:hashicorp/consul"
+specifiers = ["latest"]
+
+[tools.consul."platforms.linux-x64"]
+checksum = "sha256:a9c9cdf1ed93bd29a9671b02e5433131f3f777bab16c076fcef712a2820bfe33"
+url = "https://releases.hashicorp.com/consul/2.1.0/consul_2.1.0_linux_amd64.zip"
+
+[tools.consul."platforms.macos-arm64"]
+checksum = "sha256:236d6a579c5fcfb065f416bd3a296ad199a1116c2667481bffdfdc60a5e61468"
+url = "https://releases.hashicorp.com/consul/2.1.0/consul_2.1.0_darwin_arm64.zip"
+
 [[tools.direnv]]
 version = "2.38.2"
 backend = "aqua:direnv/direnv"

@@ -20,6 +20,11 @@ if [[ -r "$_bash_completion" ]] && ! declare -F _completion_loader &>/dev/null; 
 fi
 unset _bash_completion
 
+# consul completions
+if command -v consul &>/dev/null; then
+  complete -C consul consul
+fi
+
 # gh CLI completions (includes gh copilot)
 if command -v gh &>/dev/null && ! complete -p gh &>/dev/null; then
   eval "$(gh completion -s bash)"
