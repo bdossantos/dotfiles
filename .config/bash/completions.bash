@@ -39,6 +39,11 @@ if command -v kubectl &>/dev/null; then
   complete -o default -F __start_kubectl k
 fi
 
+# scw (Scaleway CLI) completions
+if command -v scw &>/dev/null && ! complete -p scw &>/dev/null; then
+  eval "$(scw autocomplete script shell=bash)"
+fi
+
 # terraform completions
 if command -v terraform &>/dev/null; then
   complete -C terraform terraform

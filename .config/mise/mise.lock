@@ -1519,6 +1519,23 @@ version = "1.100.0"
 backend = "core:rust"
 specifiers = ["1.100"]
 
+[[tools.scaleway-cli]]
+version = "2.68.0"
+backend = "aqua:scaleway/scaleway-cli"
+specifiers = ["latest"]
+
+[tools.scaleway-cli."platforms.linux-x64"]
+checksum = "sha256:ccae8d0b4701a8e32f0808b72372c5b8a27fd3a87e268b27bed1b3d02ab9cdf7"
+checksum_source = "mise-versions"
+url = "https://github.com/scaleway/scaleway-cli/releases/download/v2.68.0/scaleway-cli_2.68.0_linux_amd64"
+url_api = "https://api.github.com/repos/scaleway/scaleway-cli/releases/assets/812161042"
+
+[tools.scaleway-cli."platforms.macos-arm64"]
+checksum = "sha256:fd31159c83bf71609ff15e48476de267da4591f6281518eea075c656cce38c5e"
+checksum_source = "mise-versions"
+url = "https://github.com/scaleway/scaleway-cli/releases/download/v2.68.0/scaleway-cli_2.68.0_darwin_arm64"
+url_api = "https://api.github.com/repos/scaleway/scaleway-cli/releases/assets/812160682"
+
 [[tools.shellcheck]]
 version = "0.11.0"
 backend = "aqua:koalaman/shellcheck"
