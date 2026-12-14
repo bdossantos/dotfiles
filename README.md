@@ -159,13 +159,13 @@ mise install --locked
 ```
 
 Commit the reviewed lockfile and dependency graph changes together. The
-bootstrap pins the [mise 2026.11.8 release archives][mise-release], checking
+bootstrap pins the [mise 2026.12.5 release archives][mise-release], checking
 their recorded SHA-256 values before installation. The hashes come from the
 release assets. Existing executables are not reverified or replaced. Update the
 pin and hashes together after reviewing the release and checking upstream
 verification information.
 
-[mise-release]: https://github.com/jdx/mise/releases/tag/v2026.11.8
+[mise-release]: https://github.com/jdx/mise/releases/tag/v2026.12.5
 
 The release-age setting and tool lock do **not** cover `brew-cask:` apps, their
 dependencies, or self-updating apps. conda packages are locked with their URLs

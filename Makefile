@@ -50,18 +50,18 @@ install-mise: ## Install mise, the polyglot tool manager
 	@set -eu; if ! command -v mise >/dev/null; then \
 		case "$$(uname -s)-$$(uname -m)" in \
 			Darwin-arm64) platform=macos-arm64; \
-				sha=76ff289e5ef2ffdeec54ad75275795d3e05699cb74b9f2f656652d3d1ddd7d11 ;; \
+				sha=9cef44fe9ea5941a6374e189cecfc805c0017ddf871fea138bb0e6f658e3978a ;; \
 			Darwin-x86_64) platform=macos-x64; \
-				sha=4ad598c502813f63cb9a82518f60e66f25d2c715e5bd5b949ca66323e94bd154 ;; \
+				sha=542f7eb2c9d25b66895bb19d2c885fa0af4e4a4b599e2d500522e56bf89a3ac0 ;; \
 			Linux-x86_64) platform=linux-x64-musl; \
-				sha=86a5c3d8cf3d62b45a10ddd6afe8225bada9423e517ec8df7d589aa7d02c171d ;; \
+				sha=1a1413b809cc756184053f8e589b3d92acbcae04e447946fc217b64d5d46ea1f ;; \
 			Linux-aarch64) platform=linux-arm64-musl; \
-				sha=bf73525892d7942b881b885867bb028cab98ed528356c4490364eb1001ef9deb ;; \
+				sha=257420de4374d9ff6510f7994517e5c89a49d9b70535e75890e3a4feef5681c8 ;; \
 			*) echo 'Unsupported platform for pinned mise release' >&2; exit 1 ;; \
 		esac; \
 		tmp="$$(mktemp -d)"; trap 'rm -rf "$$tmp"' EXIT; \
-		archive="mise-v2026.11.14-$$platform.tar.gz"; \
-		curl -fsSL "https://github.com/jdx/mise/releases/download/v2026.11.14/$$archive" \
+		archive="mise-v2026.12.5-$$platform.tar.gz"; \
+		curl -fsSL "https://github.com/jdx/mise/releases/download/v2026.12.5/$$archive" \
 			-o "$$tmp/mise.tar.gz"; \
 		if command -v shasum >/dev/null; then \
 			printf '%s  %s\n' "$$sha" "$$tmp/mise.tar.gz" | shasum -a 256 -c; \
