@@ -7,7 +7,7 @@ return {
   }, -- latest: v4.7.4
   {
     "b0o/SchemaStore.nvim",
-    commit = "624384c0e0671db9ee8cd23e2678840e84335903",
+    commit = "33f83ce6bf28286dcad3283cca304c8104d04420",
   },
   {
     "fang2hou/blink-copilot",
@@ -33,7 +33,7 @@ return {
   },
   {
     "Civitasv/cmake-tools.nvim",
-    commit = "782a254c62a61af1d4febddd0d6dbc5ea414a027",
+    commit = "9b6b06f80d22c16080cc2efd06c63e9fe852e609",
   },
   { "monaqa/dial.nvim", commit = "f2634758455cfa52a8acea6f142dcd6271a1bf57" }, -- latest: v0.5.1
   {
@@ -46,7 +46,7 @@ return {
   },
   {
     "lewis6991/gitsigns.nvim",
-    commit = "ea38d317af34f8ffcfbaf0f0dcc1471736661a4c",
+    commit = "2f3c87732513b4a849e87936b9d077288167f94b",
   }, -- latest: v2.1.0
   {
     "MagicDuck/grug-far.nvim",
@@ -89,19 +89,19 @@ return {
   }, -- latest: 0.4.0
   {
     "mfussenegger/nvim-ansible",
-    commit = "c7f595d568b588942d4d0c37b5cd6cae3764a148",
+    commit = "8bd3df762669ea31bc81d66f1afb1420cbaa939b",
   },
   {
     "mfussenegger/nvim-lint",
-    commit = "6bf29b9dbdad60b38b489b23309c22ba6d4c915a",
+    commit = "232133d6aac0863e839abd81260c37da4c03f051",
   },
   {
     "neovim/nvim-lspconfig",
-    commit = "7d22e678970d95d8d18494ec389c52b07111c53a",
+    commit = "6e6b6d1c762fb8c1ea0af1029c87103e65141922",
   }, -- latest: v2.13.0
   {
     "nvim-treesitter/nvim-treesitter",
-    commit = "52773f0d13a0c11d0c3ef33c14ab6ecc1c17148b",
+    commit = "194492ac65136f5ad94e1815624cc8c2c59851c1",
   },
   {
     "nvim-treesitter/nvim-treesitter-textobjects",
@@ -109,7 +109,7 @@ return {
   },
   {
     "windwp/nvim-ts-autotag",
-    commit = "d7220b55e16ed3c04e88086256def5d282429493",
+    commit = "dbecc3dacf47cfb6a68c444fc2243034986a61ee",
   },
   {
     "folke/persistence.nvim",
@@ -121,9 +121,9 @@ return {
   },
   {
     "MeanderingProgrammer/render-markdown.nvim",
-    commit = "a67f826164c38c836fc6060f32b275c4c43317a7",
-  }, -- latest: v8.14.0
-  { "folke/snacks.nvim", commit = "882c996cf28183f4d63640de0b4c02ec886d01f2" }, -- latest: v2.31.0
+    commit = "d0eec75532054052517b493f70d9e804fb40a35c",
+  }, -- latest: v8.15.0
+  { "folke/snacks.nvim", commit = "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e" }, -- latest: v2.32.0
   {
     "nvim-telescope/telescope-fzf-native.nvim",
     commit = "b25b749b9db64d375d782094e2b9dce53ad53a40",
@@ -146,9 +146,9 @@ return {
   }, -- latest: v1.5.0
   {
     "folke/tokyonight.nvim",
-    commit = "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
+    commit = "d22bc9dfa46761758f9e6a92cec6b490a78f49f8",
   }, -- latest: v4.14.1
-  { "folke/trouble.nvim", commit = "bd67efe408d4816e25e8491cc5ad4088e708a69a" }, -- latest: v3.7.1
+  { "folke/trouble.nvim", commit = "2013559c707ee997a205b29fb21cdde058bb9ad7" }, -- latest: v3.7.1
   {
     "folke/ts-comments.nvim",
     commit = "a59d6092213447450191122c9346f309161504cb",
@@ -164,7 +164,7 @@ return {
   },
   {
     "kristijanhusak/vim-dadbod-ui",
-    commit = "afd07819d8efcefc3317205b855ad4e3513b0011",
+    commit = "0295f0360f9f6eace055a4897e1b288ac1a6722d",
   },
   {
     "folke/which-key.nvim",

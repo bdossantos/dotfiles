@@ -2,7 +2,7 @@
 -- Replaces ALE for formatting functionality
 return {
   "stevearc/conform.nvim",
-  commit = "016802de402556da54c36bd7359b441266b01cdd",
+  commit = "d016443b1275c990cb7b278777e1129ee403191f",
   event = { "BufWritePre" }, -- Load before writing files
   cmd = { "ConformInfo" }, -- Load when running ConformInfo command
   lazy = false, -- Don't lazy load to ensure formatting is available
