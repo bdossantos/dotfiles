@@ -288,33 +288,31 @@ function mkcd() {
 if command -v nomad &>/dev/null; then
   nomad-status() {
     local job
-    unset FZF_DEFAULT_OPTS
 
-    job=$(nomad job status | tail +2 | fzf -1 -q "$1" | awk '{ print $1 }')
-
+    job=$(nomad job status | tail -n +2 | fzf -1 -q "$1" | awk '{ print $1 }')
     [[ -n "$job" ]] && nomad job status "$job"
   }
 
   nomad-log() {
-    local allocation job
-    unset FZF_DEFAULT_OPTS
+    local allocation job task
 
-    job=$(nomad job status | tail +2 | fzf -1 -q "$1" | awk '{ print $1 }')
-    allocation=$(nomad job status "$job" | awk '/^Allocations/,EOF' | tail +3 | fzf -1 -q "$1" | awk '{ print $1 }')
-    task=$(nomad alloc status --short "$allocation" | awk '/^Tasks/,EOF' | tail +3 | fzf -1 | awk '{ print $1 }')
-
-    [ -n "$allocation" ] && nomad alloc logs -tail -f -n 100 "$allocation" "$task"
+    job=$(nomad job status | tail -n +2 | fzf -1 -q "$1" | awk '{ print $1 }')
+    [[ -n "$job" ]] || return 0
+    allocation=$(nomad job status "$job" | awk '/^Allocations/,EOF' | tail -n +3 | fzf -1 -q "$1" | awk '{ print $1 }')
+    [[ -n "$allocation" ]] || return 0
+    task=$(nomad alloc status --short "$allocation" | awk '/^Tasks/,EOF' | tail -n +3 | fzf -1 | awk '{ print $1 }')
+    [[ -n "$task" ]] && nomad alloc logs -tail -f -n 100 "$allocation" "$task"
   }
 
   nomad-exec() {
     local allocation job task
-    unset FZF_DEFAULT_OPTS
 
-    job=$(nomad job status | tail +2 | fzf -1 | awk '{ print $1 }')
-    allocation=$(nomad job status "$job" | awk '/^Allocations/,EOF' | tail +3 | fzf -1 | awk '{ print $1 }')
-    task=$(nomad alloc status --short "$allocation" | awk '/^Tasks/,EOF' | tail +3 | fzf -1 | awk '{ print $1 }')
-
-    [ -n "$allocation" ] && nomad alloc exec -i -t -task "$task" "$allocation" "$@"
+    job=$(nomad job status | tail -n +2 | fzf -1 | awk '{ print $1 }')
+    [[ -n "$job" ]] || return 0
+    allocation=$(nomad job status "$job" | awk '/^Allocations/,EOF' | tail -n +3 | fzf -1 | awk '{ print $1 }')
+    [[ -n "$allocation" ]] || return 0
+    task=$(nomad alloc status --short "$allocation" | awk '/^Tasks/,EOF' | tail -n +3 | fzf -1 | awk '{ print $1 }')
+    [[ -n "$task" ]] && nomad alloc exec -i -t -task "$task" "$allocation" "$@"
   }
 fi
 

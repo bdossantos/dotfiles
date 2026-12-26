@@ -66,11 +66,3 @@ if ! declare -F __git_main &>/dev/null; then
   done
   unset _git_completion
 fi
-
-# fzf — fuzzy finder (key bindings + ** completion)
-# Must come after every completion above: fzf wraps the completion already
-# registered for a command (cd, git, ssh, …) and bash-completion would
-# otherwise overwrite fzf's.
-if command -v fzf &>/dev/null; then
-  eval "$(fzf --bash)"
-fi

@@ -15,6 +15,15 @@ fi
 # can't see it in PROMPT_COMMAND and prints a false-positive warning.
 if command -v zoxide &>/dev/null; then
   export _ZO_DOCTOR=0
+  if command -v eza &>/dev/null; then
+    _zo_preview='eza --tree --color=always --level=2 -- {2..}'
+  elif command -v tree &>/dev/null; then
+    _zo_preview='tree -C -L 2 {2..}'
+  else
+    _zo_preview='ls -la -- {2..}'
+  fi
+  export _ZO_FZF_OPTS="${FZF_DEFAULT_OPTS:+${FZF_DEFAULT_OPTS} }--scheme=path --tiebreak=end,chunk,index --no-sort --cycle --keep-right --exit-0 --select-1 --tabstop=1 --bind=ctrl-z:ignore,btab:up,tab:down --preview='${_zo_preview}' --preview-window='right:50%:border-left'"
+  unset _zo_preview
   eval "$(zoxide init bash)"
 fi
 
@@ -33,8 +42,9 @@ if command -v gcloud &>/dev/null; then
   unset _gcloud_dir
 fi
 
-# fzf is initialised at the end of completions.bash: its ** completion has to
-# wrap the completions registered by bash-completion, not the other way round.
+# fzf is initialised in fzf.bash (right after completions.bash): its **
+# completion has to wrap the completions registered by bash-completion, not the
+# other way round.
 
 # nomad completion
 if command -v nomad &>/dev/null; then

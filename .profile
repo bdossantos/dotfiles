@@ -118,14 +118,59 @@ export PATH="$PATH:$GOPATH/bin"
 # MySQL prompt
 export MYSQL_PS1='(\D) \u@\h [\d] > '
 
-# Setting rg as the default source for fzf
-export FZF_DEFAULT_COMMAND='rg --files --ignore-vcs --hidden'
+# fzf — default sources (prefer fd so Ctrl-T / Alt-C / ** respect .gitignore
+# and exclude .git; fall back to rg for files when fd is unavailable)
+if command -v fd >/dev/null 2>&1; then
+  export FZF_DEFAULT_COMMAND='fd --type f --strip-cwd-prefix --hidden --follow --exclude .git'
+  export FZF_CTRL_T_COMMAND='fd --strip-cwd-prefix --hidden --follow --exclude .git'
+  export FZF_ALT_C_COMMAND='fd --type d --strip-cwd-prefix --hidden --follow --exclude .git'
+elif command -v rg >/dev/null 2>&1; then
+  export FZF_DEFAULT_COMMAND="rg --files --hidden --follow --glob '!.git'"
+  export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+fi
 
-# fzf preview
-export FZF_PREVIEW_COMMAND="bat --style=numbers,changes --wrap never --color always {} || cat {} || tree -C {}"
-export FZF_DEFAULT_OPTS="--preview '($FZF_PREVIEW_COMMAND) 2> /dev/null' --preview-window=right:50% --color=fg:#f8f8f2,bg:#282a36,hl:#bd93f9 --color=fg+:#f8f8f2,bg+:#44475a,hl+:#bd93f9 --color=info:#ffb86c,prompt:#50fa7b,pointer:#ff79c6 --color=marker:#ff79c6,spinner:#ffb86c,header:#6272a4"
-export FZF_CTRL_R_OPTS="--preview 'echo {}' --preview-window down:3:hidden --bind ?:toggle-preview"
-export FZF_CTRL_T_OPTS="--preview '($FZF_PREVIEW_COMMAND) 2> /dev/null | head -$LINES'"
+# fzf — global UI and Dracula theme (keep file-specific --preview out of
+# FZF_DEFAULT_OPTS so non-file consumers like kubectx, kubens, zoxide and
+# nomad-* do not render a broken preview pane)
+export FZF_DEFAULT_OPTS="
+  --height=60%
+  --layout=reverse
+  --border=rounded
+  --info=inline-right
+  --marker='✓'
+  --pointer='▶'
+  --prompt='❯ '
+  --bind='ctrl-f:preview-page-down,ctrl-b:preview-page-up,ctrl-/:toggle-preview,ctrl-o:toggle-preview'
+  --color=fg:#f8f8f2,bg:#282a36,hl:#bd93f9
+  --color=fg+:#f8f8f2,bg+:#44475a,hl+:#bd93f9
+  --color=info:#ffb86c,prompt:#50fa7b,pointer:#ff79c6
+  --color=marker:#ff79c6,spinner:#ffb86c,header:#6272a4
+  --color=border:#6272a4,gutter:#282a36,label:#f8f8f2,query:#f8f8f2
+"
+
+# fzf — widget-specific previews and actions
+_fzf_dir_preview='eza --tree --color=always --level=2 -- {} 2>/dev/null || tree -C -L 2 {} 2>/dev/null || ls -la -- {}'
+_fzf_file_preview='bat --style=numbers,changes --color=always --line-range=:500 -- {} 2>/dev/null || head -n 100 -- {}'
+_fzf_path_preview="if [ -d {} ]; then ${_fzf_dir_preview}; elif [ -f {} ]; then ${_fzf_file_preview}; fi"
+
+export FZF_CTRL_T_OPTS="--preview '${_fzf_path_preview}' --preview-window='right:50%:border-left' --header='CTRL-O: toggle preview · CTRL-F/B: scroll'"
+export FZF_ALT_C_OPTS="--preview '${_fzf_dir_preview}' --preview-window='right:50%:border-left' --header='CTRL-O: toggle preview · CTRL-F/B: scroll'"
+
+_fzf_clip=''
+if command -v pbcopy >/dev/null 2>&1; then
+  _fzf_clip='pbcopy'
+elif command -v wl-copy >/dev/null 2>&1; then
+  _fzf_clip='wl-copy'
+elif command -v xclip >/dev/null 2>&1; then
+  _fzf_clip='xclip -selection clipboard'
+fi
+if [ -n "$_fzf_clip" ]; then
+  export FZF_CTRL_R_OPTS="--preview 'echo {2..}' --preview-window='down:3:hidden:wrap' --header='CTRL-O: toggle preview · CTRL-Y: copy' --bind 'ctrl-y:execute-silent(echo -n {2..} | ${_fzf_clip})+abort'"
+else
+  export FZF_CTRL_R_OPTS="--preview 'echo {2..}' --preview-window='down:3:hidden:wrap' --header='CTRL-O: toggle preview'"
+fi
+
+unset _fzf_dir_preview _fzf_file_preview _fzf_path_preview _fzf_clip
 
 # Temporary Files
 if [ ! -d "$TMPDIR" ]; then
