@@ -102,7 +102,21 @@ return {
     commit = "5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a",
     event = "VeryLazy",
     vscode = true,
-    opts = {},
+    opts = {
+      modes = {
+        char = {
+          -- Keep `,` free for custom comma-prefixed shortcuts (,f, ,a, ,s, ...)
+          keys = { "f", "F", "t", "T", ";" },
+          char_actions = function(motion)
+            return {
+              [";"] = "next",
+              [motion:lower()] = "next",
+              [motion:upper()] = "prev",
+            }
+          end,
+        },
+      },
+    },
     keys = {
       {
         "s",
