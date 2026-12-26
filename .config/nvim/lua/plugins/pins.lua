@@ -37,10 +37,6 @@ return {
   },
   { "monaqa/dial.nvim", commit = "f2634758455cfa52a8acea6f142dcd6271a1bf57" }, -- latest: v0.5.1
   {
-    "stevearc/dressing.nvim",
-    commit = "2d7c2db2507fa3c4956142ee607431ddb2828639",
-  }, -- latest: v3.1.1
-  {
     "rafamadriz/friendly-snippets",
     commit = "7a1c9f7897a4eb078b157a04c7af81e5869215b1",
   },
@@ -124,22 +120,6 @@ return {
     commit = "d0eec75532054052517b493f70d9e804fb40a35c",
   }, -- latest: v8.15.0
   { "folke/snacks.nvim", commit = "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e" }, -- latest: v2.32.0
-  {
-    "nvim-telescope/telescope-fzf-native.nvim",
-    commit = "b25b749b9db64d375d782094e2b9dce53ad53a40",
-  },
-  {
-    "ANGkeith/telescope-terraform-doc.nvim",
-    commit = "66987fac94d12704fdfd90b857f4f648e31251c9",
-  },
-  {
-    "cappyzawa/telescope-terraform.nvim",
-    commit = "072c97023797ca1a874668aaa6ae0b74425335df",
-  },
-  {
-    "nvim-telescope/telescope.nvim",
-    commit = "1e1bab730218eaf97fce743be3f56e51075928ac",
-  }, -- latest: v0.2.2
   {
     "folke/todo-comments.nvim",
     commit = "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
