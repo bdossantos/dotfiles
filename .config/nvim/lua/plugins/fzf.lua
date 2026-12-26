@@ -7,6 +7,17 @@ return {
   {
     "ibhagwan/fzf-lua",
     commit = "eabc3960f3b6748f4d799ab7d5774538b5150f4c",
+    -- Legacy .vimrc comma shortcuts alongside LazyVim's <Space> leader mappings
+    keys = {
+      { ",f", LazyVim.pick("files"), desc = "Find Files (Root Dir)" },
+      { ",a", LazyVim.pick("live_grep"), desc = "Grep (Root Dir)" },
+      { ",g", "<cmd>FzfLua git_files<cr>", desc = "Find Files (git-files)" },
+      {
+        ",b",
+        "<cmd>FzfLua buffers sort_mru=true sort_lastused=true<cr>",
+        desc = "Buffers",
+      },
+    },
     opts = function(_, opts)
       local actions = require("fzf-lua.actions")
 

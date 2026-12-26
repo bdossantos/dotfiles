@@ -27,9 +27,10 @@ vim.opt.rtp:prepend(lazypath)
 
 -- Make sure to setup `mapleader` and `maplocalleader` before
 -- loading lazy.nvim so that mappings are correct.
--- This is also a good place to setup other settings (vim.opt)
-vim.g.mapleader = ","
-vim.g.maplocalleader = ","
+-- LazyVim uses <Space> as leader; legacy .vimrc comma shortcuts (,f, ,a, ,s, ...)
+-- are mapped explicitly alongside it.
+vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
 
 -- Setup lazy.nvim
 require("lazy").setup({
