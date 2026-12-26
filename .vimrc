@@ -176,6 +176,7 @@ let g:terraform_fmt_on_save=1
 
 " [Tags] Command to generate tags file
 let g:fzf_tags_command = 'ctags -R'
+let g:fzf_preview_window = ['right,50%', 'ctrl-o']
 
 " Line number
 function! NumberToggle()
@@ -234,18 +235,21 @@ inoremap jj <ESC>
 " Turn off search highlight
 nnoremap <leader><space> :nohlsearch<CR>
 
-" :Ag  - Start fzf with hidden preview window that can be enabled with "?" key
-" :Ag! - Start fzf in fullscreen and display the preview window above
-command! -bang -nargs=* Ag
-  \ call fzf#vim#ag(<q-args>,
-  \                 <bang>0 ? fzf#vim#with_preview('up:60%')
-  \                         : fzf#vim#with_preview('right:50%:hidden', '?'),
-  \                 <bang>0)
+" :Rg  - Start fzf ripgrep search with preview window (toggle with Ctrl-O)
+" :Rg! - Start fzf ripgrep search in fullscreen with preview above
+command! -bang -nargs=* Rg
+  \ call fzf#vim#grep(
+  \   'rg --column --line-number --no-heading --color=always --smart-case --hidden --glob "!.git" -- ' . shellescape(<q-args>),
+  \   1,
+  \   fzf#vim#with_preview(<bang>0 ? 'up:60%' : 'right:50%', 'ctrl-o'),
+  \   <bang>0)
 
-nnoremap <Leader>a :Ag!<Space>
+nnoremap <Leader>a :Rg!<Space>
 
-" Open fzf
+" Open fzf pickers
 nnoremap <silent> <leader>f :Files<CR>
+nnoremap <silent> <leader>g :GFiles<CR>
+nnoremap <silent> <leader>b :Buffers<CR>
 
 " Open tig
 nmap <leader>t :execute ":Silent !tig ".GetSmartWd()<CR><CR>
