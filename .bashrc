@@ -28,10 +28,14 @@ _bash_config="${HOME}/.config/bash"
 #    other PROMPT_COMMAND setters (mise, direnv, starship, …)
 [[ -r "${_bash_config}/history.bash" ]] && source "${_bash_config}/history.bash"
 
-# 6. Tab completions (system, mise, git) — then fzf, which wraps them
+# 6. Tab completions (system, mise, git)
 [[ -r "${_bash_config}/completions.bash" ]] && source "${_bash_config}/completions.bash"
 
-# 7. SSH agent — auto-start / attach
+# 7. fzf — key bindings, ** completion, previews and Ctrl-O directory jump;
+#    must run after completions.bash so fzf wraps every registered completion
+[[ -r "${_bash_config}/fzf.bash" ]] && source "${_bash_config}/fzf.bash"
+
+# 8. SSH agent — auto-start / attach
 [[ -r "${_bash_config}/ssh_agent.bash" ]] && source "${_bash_config}/ssh_agent.bash"
 
 # Aliases and shell functions
@@ -44,7 +48,7 @@ if [[ -f "${HOME}/.extra" ]]; then
   source "${HOME}/.extra"
 fi
 
-# 8. Zellij — auto-attach / start a session; must stay last, it takes over the
+# 9. Zellij — auto-attach / start a session; must stay last, it takes over the
 #    terminal (interactive local shells only, see the module)
 [[ -r "${_bash_config}/zellij.bash" ]] && source "${_bash_config}/zellij.bash"
 

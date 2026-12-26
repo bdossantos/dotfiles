@@ -211,7 +211,7 @@ See also <https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.
 
 ### Bash modules
 
-`~/.bashrc` is kept intentionally thin — it sources eight focused modules from
+`~/.bashrc` is kept intentionally thin — it sources nine focused modules from
 `~/.config/bash/` in a defined order:
 
 | Module | Purpose |
@@ -221,7 +221,8 @@ See also <https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.
 | `title.bash` | Smart OSC 2 pane/window titles inside Zellij and over SSH (must precede `prompt.bash`) |
 | `prompt.bash` | Ghostty shell integration + starship prompt (sets `PROMPT_COMMAND`) |
 | `history.bash` | Prepends `history -a` to `PROMPT_COMMAND` (must run last among PROMPT_COMMAND setters) |
-| `completions.bash` | System-wide, mise-installed and git tab completions, then fzf (key bindings + `**` completion, which must wrap the completions above) |
+| `completions.bash` | System-wide, mise-installed and git tab completions |
+| `fzf.bash` | fzf key bindings, `**` completion (wrapping `completions.bash`), `fd` generators, per-command previews and `Ctrl-O` directory jump |
 | `ssh_agent.bash` | Auto-start / attach SSH agent and add keys |
 | `zellij.bash` | Auto-attach to (or create) a zellij session in interactive local shells, never over SSH (sourced last, after `~/.aliases` and `~/.extra`) |
 
