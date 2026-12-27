@@ -20,7 +20,7 @@ return {
   -- Configure LazyVim to use dracula as default colorscheme
   {
     "LazyVim/LazyVim",
-    commit = "855de2264b7522ee0946c75127acc2ddca674e1b",
+    commit = "ee68b782f4fd480280fa45961088bac96b3b3b33",
     opts = {
       colorscheme = "dracula",
     },

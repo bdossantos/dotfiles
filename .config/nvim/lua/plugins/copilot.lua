@@ -4,7 +4,7 @@
 return {
   {
     "zbirenbaum/copilot.lua",
-    commit = "e32af8b7a41e3fc8f57e6735d3a75973b32bbab1",
+    commit = "7eb62241188f9145a7e39fe8d1624c8c68c5bcda",
     opts = {
       filetypes = {
         yaml = true,
