@@ -18,7 +18,7 @@ fi
 
 _mise_data_dir="${MISE_DATA_DIR:-${HOME:+${HOME}/.local/share/mise}}"
 _mise_coreutils="${_mise_data_dir:+${_mise_data_dir}/shims/coreutils}"
-if [[ -n "${_mise_coreutils}" && -x "${_mise_coreutils}" ]]; then
+if [[ -n ${_mise_coreutils} && -x ${_mise_coreutils} ]]; then
   exec "${_mise_coreutils}" timeout "$@"
 fi
 

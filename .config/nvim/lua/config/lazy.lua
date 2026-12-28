@@ -11,7 +11,13 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
     lazypath,
   })
   if vim.v.shell_error == 0 then
-    vim.fn.system({ "git", "-C", lazypath, "checkout", "bd97f99410c0297f142a22fed82620876ac78a49" })
+    vim.fn.system({
+      "git",
+      "-C",
+      lazypath,
+      "checkout",
+      "bd97f99410c0297f142a22fed82620876ac78a49",
+    })
   end
   if vim.v.shell_error ~= 0 then
     vim.api.nvim_echo({

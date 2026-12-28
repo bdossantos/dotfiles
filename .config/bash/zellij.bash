@@ -11,7 +11,7 @@
 # `zellij` for shells where it would be a no-op, and cover what it does not:
 #   - no auto-start over SSH (it would nest inside the local session)
 #   - zellij is optional, skip when it is not installed
-if [[ $- == *i* ]] && [[ -z "${ZELLIJ}" ]] && [[ -z "${SSH_CONNECTION}" ]] &&
+if [[ $- == *i* ]] && [[ -z ${ZELLIJ} ]] && [[ -z ${SSH_CONNECTION} ]] &&
   command -v zellij &>/dev/null; then
   # Attach to the existing session instead of starting a new one each time
   export ZELLIJ_AUTO_ATTACH=true

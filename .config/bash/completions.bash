@@ -14,7 +14,7 @@ fi
 
 # bash-completion installed by mise (conda:bash-completion)
 _bash_completion="${MISE_DATA_DIR:-${HOME}/.local/share/mise}/installs/conda-bash-completion/latest/share/bash-completion/bash_completion"
-if [[ -r "$_bash_completion" ]] && ! declare -F _completion_loader &>/dev/null; then
+if [[ -r $_bash_completion ]] && ! declare -F _completion_loader &>/dev/null; then
   # shellcheck source=/dev/null
   source "$_bash_completion"
 fi
@@ -66,7 +66,7 @@ if ! declare -F __git_main &>/dev/null; then
     /usr/local/etc/bash_completion.d/git-completion.bash \
     /usr/share/bash-completion/completions/git \
     /usr/share/doc/git/contrib/completion/git-completion.bash; do
-    if [[ -r "$_git_completion" ]]; then
+    if [[ -r $_git_completion ]]; then
       # shellcheck source=/dev/null
       source "$_git_completion"
       break

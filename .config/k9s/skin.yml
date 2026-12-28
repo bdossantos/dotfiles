@@ -1,3 +1,4 @@
+---
 # https://raw.githubusercontent.com/derailed/k9s/master/skins/dracula.yml
 foreground: &foreground "#f8f8f2"
 background: &background "#282a36"

@@ -16,7 +16,7 @@ function _clean() {
   hdiutil detach "$BACKUP_VOLUME"
 }
 
-if [[ ! -d "$BACKUP_VOLUME" ]]; then
+if [[ ! -d $BACKUP_VOLUME ]]; then
   hdiutil attach "${HOME}/Google Drive/My Drive/Personal/github/${GITHUB_LOGIN}.dmg"
 fi
 

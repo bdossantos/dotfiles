@@ -5,7 +5,7 @@
 # history -a is prepended.
 
 # Ghostty shell integration (skip inside Zellij where panes are multiplexed)
-if [[ -n "${GHOSTTY_RESOURCES_DIR}" ]] && [[ -z "${ZELLIJ}" ]]; then
+if [[ -n ${GHOSTTY_RESOURCES_DIR} ]] && [[ -z ${ZELLIJ} ]]; then
   # shellcheck source=/dev/null
   builtin source "${GHOSTTY_RESOURCES_DIR}/shell-integration/bash/ghostty.bash"
 fi

@@ -80,6 +80,10 @@ install-packages: ## Install apps, fonts and tools with mise
 	@mise bootstrap packages apply
 	@mise install --locked
 
+install-hooks: ## Install local git pre-commit and commit-msg hooks
+	$(info --> Install pre-commit hooks)
+	@pre-commit install
+
 pre-commit: ## Run pre-commit tests
 	$(info --> Run pre-commit)
 	@pre-commit run --all-files
