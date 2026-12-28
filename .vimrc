@@ -178,6 +178,12 @@ let g:terraform_fmt_on_save=1
 let g:fzf_tags_command = 'ctags -R'
 let g:fzf_preview_window = ['right,50%', 'ctrl-o']
 
+" Use ripgrep for built-in :grep
+if executable('rg')
+  set grepprg=rg\ --vimgrep\ --smart-case\ --hidden\ --glob\ '!.git'
+  set grepformat=%f:%l:%c:%m
+endif
+
 " Line number
 function! NumberToggle()
   if(&relativenumber == 1)

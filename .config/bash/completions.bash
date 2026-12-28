@@ -44,6 +44,14 @@ if command -v scw &>/dev/null && ! complete -p scw &>/dev/null; then
   eval "$(scw autocomplete script shell=bash)"
 fi
 
+# ripgrep completions (rg >= 14; runs before fzf.bash so fzf wraps them)
+if command -v rg &>/dev/null && ! complete -p rg &>/dev/null; then
+  if _rg_completion="$(rg --generate complete-bash 2>/dev/null)"; then
+    eval "$_rg_completion"
+  fi
+  unset _rg_completion
+fi
+
 # terraform completions
 if command -v terraform &>/dev/null; then
   complete -C terraform terraform

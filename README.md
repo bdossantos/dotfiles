@@ -15,6 +15,7 @@ Personal dotfiles for macOS, managed with [mise](https://mise.jdx.dev)
 | `.aliases`          | Handy shell aliases                              |
 | `.bash_profile` / `.bashrc` / `.profile` | Bash startup files     |
 | `.config/mise/`     | [mise](https://mise.jdx.dev) tools, dotfiles, macOS defaults and casks |
+| `.config/ripgrep/`  | [ripgrep](https://github.com/BurntSushi/ripgrep) global defaults (`RIPGREP_CONFIG_PATH`) |
 | `.gitconfig`        | Git settings (diff-so-fancy, GPG signing, …)     |
 | `.gitmessage`       | Conventional Commits message template            |
 | `.gnupg/`           | GPG configuration                                |

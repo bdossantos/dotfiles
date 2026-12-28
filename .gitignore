@@ -8,6 +8,7 @@
 !.config/zellij/config.yaml
 !.config/starship.toml
 !.config/bash/
+!.config/ripgrep/
 .gnupg/*
 !.gnupg/gpg.conf
 nvim.appimage

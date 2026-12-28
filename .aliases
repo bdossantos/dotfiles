@@ -14,7 +14,16 @@ fi
 
 alias ri='ri -f ansi'
 command -v colordiff &>/dev/null && alias diff='colordiff'
-alias ag='ag --smart-case --pager="less -MIRFX"'
+
+if command -v rg &>/dev/null; then
+  # Fallback alias for muscle memory after decommissioning ag
+  alias ag='rg'
+
+  # Pretty-printed ripgrep piped through the default pager ($LESS has -RFX)
+  rgp() {
+    rg -p "$@" | "${PAGER:-less}"
+  }
+fi
 
 # Git
 if command -v hub &>/dev/null; then
