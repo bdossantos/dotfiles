@@ -30,8 +30,9 @@ mode = "0700"
 post-defaults = "killall Dock Finder SystemUIServer 2>/dev/null || true"
 
 [tasks.bootstrap]
-description = "Finish setup (SSH allowed_signers, Vim Vundle plugins)"
+description = "Finish setup (SSH allowed_signers, Vim Vundle plugins, git hooks)"
 run = [
   "touch ~/.ssh/allowed_signers",
   "command -v vim >/dev/null && vim +PluginInstall +qall >/dev/null 2>&1 || true",
+  "command -v pre-commit >/dev/null && (cd ~/.dotfiles && pre-commit install) || true",
 ]

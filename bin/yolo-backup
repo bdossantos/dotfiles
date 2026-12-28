@@ -368,7 +368,7 @@ _restic_backup_mysql_xtrabackup() {
     return 1
   fi
 
-  if xtrabackup --version 2>&1 | grep -q 'xtrabackup version 8'; then
+  if grep -q 'xtrabackup version 8' < <(xtrabackup --version 2>&1); then
     local compress="zstd"
   else
     local compress="quicklz"
@@ -643,7 +643,7 @@ _restic_stats() {
     local snap_ts=-1
     local snap_time
     snap_time=$(echo "$snapshots" | jq -r '.[0].time // empty')
-    if [[ -n "$snap_time" ]]; then
+    if [[ -n $snap_time ]]; then
       snap_ts=$(date -d "$snap_time" +%s 2>/dev/null || echo -1)
     fi
 
@@ -666,11 +666,11 @@ _restic_stats() {
     local snap_start snap_end
     snap_start=$(echo "$snapshots" | jq -r '.[0].summary.backup_start // empty')
     snap_end=$(echo "$snapshots" | jq -r '.[0].summary.backup_end // empty')
-    if [[ -n "$snap_start" && -n "$snap_end" ]]; then
+    if [[ -n $snap_start && -n $snap_end ]]; then
       local ts_start ts_end
       ts_start=$(date -d "$snap_start" +%s 2>/dev/null || echo -1)
       ts_end=$(date -d "$snap_end" +%s 2>/dev/null || echo -1)
-      if [[ "$ts_start" -ge 0 && "$ts_end" -ge 0 ]]; then
+      if [[ $ts_start -ge 0 && $ts_end -ge 0 ]]; then
         snap_duration=$((ts_end - ts_start))
       fi
     fi

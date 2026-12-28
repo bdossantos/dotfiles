@@ -13,6 +13,7 @@ exclude = [
   "/.gitignore",
   "/.pre-commit-config.yaml",
   "/.travis.yml",
+  "/.yamllint.yml",
   "/LICENCE",
   "/Makefile",
   "/README.md",

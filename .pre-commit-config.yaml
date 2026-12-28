@@ -1,38 +1,83 @@
 ---
+default_install_hook_types:
+  - pre-commit
+  - commit-msg
+default_stages:
+  - pre-commit
 
 repos:
-- repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v6.0.0
-  hooks:
-    - id: check-added-large-files
-    - id: check-case-conflict
-    - id: check-executables-have-shebangs
-    - id: check-json
-    - id: check-merge-conflict
-    - id: check-symlinks
-    - id: check-toml
-    - id: check-yaml
-    - id: debug-statements
-    - id: detect-aws-credentials
-      args: ['--allow-missing-credentials']
-    - id: detect-private-key
-    - id: end-of-file-fixer
-    - id: requirements-txt-fixer
-    - id: trailing-whitespace
-- repo: https://github.com/detailyang/pre-commit-shell
-  rev: 1.0.5
-  hooks:
-    - id: shell-lint
-- repo: https://github.com/scop/pre-commit-shfmt
-  rev: v3.15.0-1
-  hooks:
-    - id: shfmt
-      args: ['-i', '2', '-ci']
-- repo: https://github.com/rhysd/actionlint
-  rev: v1.7.12
-  hooks:
-    - id: actionlint
-- repo: https://github.com/zizmorcore/zizmor-pre-commit
-  rev: v1.33.1
-  hooks:
-    - id: zizmor
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+        exclude: ^\.aliases$
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-symlinks
+      - id: check-toml
+      - id: check-yaml
+      - id: debug-statements
+      - id: destroyed-symlinks
+      - id: detect-aws-credentials
+        args: ['--allow-missing-credentials']
+      - id: detect-private-key
+      - id: end-of-file-fixer
+        exclude: ^\.config/mise/locks/
+      - id: fix-byte-order-marker
+      - id: mixed-line-ending
+        args: ['--fix=lf']
+      - id: requirements-txt-fixer
+      - id: trailing-whitespace
+        exclude: ^\.config/mise/locks/
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda  # frozen: v0.12.0.1
+    hooks:
+      - id: shellcheck
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: f610ff2b04f2e83e576ee003a985cff981e338fe  # frozen: v3.15.0-1
+    hooks:
+      - id: shfmt
+        args: ['-w', '-i', '2', '-ci', '-s']
+  - repo: https://github.com/JohnnyMorganz/StyLua
+    rev: 2b80bd7a1453906e0655b1f90d9ea90d852db710  # frozen: v2.7.0
+    hooks:
+      - id: stylua-github
+  - repo: https://github.com/adrienverge/yamllint
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530  # frozen: v1.38.0
+    hooks:
+      - id: yamllint
+        exclude: ^\.config/mise/locks/
+  - repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca  # frozen: v1.7.12
+    hooks:
+      - id: actionlint
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
+    hooks:
+      - id: zizmor
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 2ca41cc1372d1e939a6a879f18cdc19fc1cac1ce  # frozen: v8.30.0
+    hooks:
+      - id: gitleaks
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: 81d3af62ea96a1f69f0cfa8745f253d3c4740896  # frozen: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+  - repo: local
+    hooks:
+      - id: check-nvim-pins
+        name: check neovim plugin pins match lazy-lock.json
+        entry: python3 .github/scripts/check-nvim-pins.py
+        language: system
+        pass_filenames: false
+        files: ^\.config/nvim/(lazy-lock\.json|lua/(config/lazy|plugins/.*)\.lua)$
+      - id: check-mise-version
+        name: check pinned mise version matches CI workflow
+        entry: python3 .github/scripts/check-mise-version.py
+        language: system
+        pass_filenames: false
+        files: ^(Makefile|\.github/workflows/ci\.yml)$

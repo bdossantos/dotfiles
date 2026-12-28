@@ -73,7 +73,7 @@ if command -v fzf &>/dev/null; then
   # readline sees it, so undefine discard when stdin is a terminal.
   if [[ $- == *i* ]]; then
     [[ -t 0 ]] && stty discard undef 2>/dev/null
-    if [[ -n "${FZF_ALT_C_COMMAND-x}" ]]; then
+    if [[ -n ${FZF_ALT_C_COMMAND-x} ]]; then
       bind -m emacs-standard '"\C-o": "\ec"'
       bind -m vi-command '"\C-o": "\C-z\ec\C-z"'
       bind -m vi-insert '"\C-o": "\C-z\ec\C-z"'

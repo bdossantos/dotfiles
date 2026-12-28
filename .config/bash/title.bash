@@ -8,9 +8,9 @@
 #
 # Set DOTFILES_NO_TITLE=1 to disable. Set TERM_TITLE_MAX_LEN to adjust width.
 
-if [[ $- != *i* ]] || [[ "${TERM:-dumb}" == "dumb" ]] ||
-  [[ -n "${DOTFILES_NO_TITLE:-}" ]] ||
-  { [[ -z "${ZELLIJ:-}" ]] && [[ -z "${SSH_CONNECTION:-}" ]]; }; then
+if [[ $- != *i* ]] || [[ ${TERM:-dumb} == "dumb" ]] ||
+  [[ -n ${DOTFILES_NO_TITLE:-} ]] ||
+  { [[ -z ${ZELLIJ:-} ]] && [[ -z ${SSH_CONNECTION:-} ]]; }; then
   return 0
 fi
 
@@ -31,11 +31,11 @@ _term_title_prepare() {
   title="${title//[[:cntrl:]]/ }"
   title="${title#"${title%%[![:space:]]*}"}"
   title="${title%"${title##*[![:space:]]}"}"
-  [[ -n "$title" ]] || return 1
+  [[ -n $title ]] || return 1
 
-  if [[ -n "${SSH_CONNECTION:-}" ]]; then
+  if [[ -n ${SSH_CONNECTION:-} ]]; then
     local host="${HOSTNAME%%.*}"
-    [[ -n "$host" ]] && title="${host}: ${title}"
+    [[ -n $host ]] && title="${host}: ${title}"
   fi
 
   if ((${#title} > max_len && max_len > 3)); then
@@ -58,24 +58,24 @@ _term_title_format_idle() {
   local dir="$pwd"
   local repo=""
 
-  if [[ -z "$pwd" ]]; then
+  if [[ -z $pwd ]]; then
     _term_title_out="bash"
     return 0
   fi
 
-  if [[ "$pwd" == "$HOME" ]]; then
+  if [[ $pwd == "$HOME" ]]; then
     _term_title_out="~"
     return 0
   fi
 
-  if [[ "$pwd" == "/" ]]; then
+  if [[ $pwd == "/" ]]; then
     _term_title_out="/"
     return 0
   fi
 
   # Walk up to detect a git repo root without forking git. Stop before $HOME
   # so a stray ~/.git does not shadow unrelated directories under $HOME.
-  while [[ -n "$dir" && "$dir" != "/" && "$dir" != "$HOME" ]]; do
+  while [[ -n $dir && $dir != "/" && $dir != "$HOME" ]]; do
     if [[ -e "${dir}/.git" ]]; then
       repo="${dir##*/}"
       break
@@ -85,8 +85,8 @@ _term_title_format_idle() {
 
   local base="${pwd##*/}"
 
-  if [[ -n "$repo" ]]; then
-    if [[ "$pwd" == "$dir" ]]; then
+  if [[ -n $repo ]]; then
+    if [[ $pwd == "$dir" ]]; then
       _term_title_out="$repo"
     else
       _term_title_out="${repo}/${base}"
@@ -95,10 +95,10 @@ _term_title_format_idle() {
   fi
 
   local parent="${pwd%/*}"
-  if [[ "$parent" == "$HOME" ]]; then
+  if [[ $parent == "$HOME" ]]; then
     # shellcheck disable=SC2088
     _term_title_out="~/${base}"
-  elif [[ -z "$parent" ]]; then
+  elif [[ -z $parent ]]; then
     _term_title_out="/${base}"
   else
     _term_title_out="${parent##*/}/${base}"
@@ -107,7 +107,7 @@ _term_title_format_idle() {
 
 # Check whether $1 matches a bar-separated list of flags in $2.
 _term_title_matches_flag() {
-  [[ -n "$2" ]] && [[ "|${2}|" == *"|${1}|"* ]]
+  [[ -n $2 ]] && [[ "|${2}|" == *"|${1}|"* ]]
 }
 
 # Tokenize a single command line into _term_title_tokens without globbing or
@@ -126,28 +126,28 @@ _term_title_tokenize() {
 
     # Re-join whitespace-split quoted strings ("..." or '...').
     quote=""
-    if [[ "$tok" == \"* && "$tok" != *\" ]] ||
-      [[ "$tok" == *=\"* && "$tok" != *\" ]]; then
+    if [[ $tok == \"* && $tok != *\" ]] ||
+      [[ $tok == *=\"* && $tok != *\" ]]; then
       quote='"'
-    elif [[ "$tok" == \'* && "$tok" != *\' ]] ||
-      [[ "$tok" == *=\'* && "$tok" != *\' ]]; then
+    elif [[ $tok == \'* && $tok != *\' ]] ||
+      [[ $tok == *=\'* && $tok != *\' ]]; then
       quote="'"
     fi
-    if [[ -n "$quote" ]]; then
+    if [[ -n $quote ]]; then
       merged="$tok"
       while ((i < n)); do
         merged+=" ${raw[i]}"
         ((i++))
-        [[ "$merged" == *"$quote" ]] && break
+        [[ $merged == *"$quote" ]] && break
       done
       tok="$merged"
     fi
 
     # Strip matching outer quotes.
-    if [[ "$tok" == \"*\" && ${#tok} -ge 2 ]]; then
+    if [[ $tok == \"*\" && ${#tok} -ge 2 ]]; then
       tok="${tok#\"}"
       tok="${tok%\"}"
-    elif [[ "$tok" == \'*\' && ${#tok} -ge 2 ]]; then
+    elif [[ $tok == \'*\' && ${#tok} -ge 2 ]]; then
       tok="${tok#\'}"
       tok="${tok%\'}"
     fi
@@ -184,7 +184,7 @@ _term_title_first_arg() {
 
   while ((j < n)); do
     tok="${_term_title_tokens[j]}"
-    if [[ "$tok" == "--" ]]; then
+    if [[ $tok == "--" ]]; then
       ((j++))
       if ((j < n)); then
         _term_title_arg="${_term_title_tokens[j]}"
@@ -197,11 +197,11 @@ _term_title_first_arg() {
       ((j += 2))
       continue
     fi
-    if [[ "$tok" == -* ]]; then
+    if [[ $tok == -* ]]; then
       ((j++))
       continue
     fi
-    if ((skip_assign)) && [[ "$tok" == [A-Za-z_]*=* ]]; then
+    if ((skip_assign)) && [[ $tok == [A-Za-z_]*=* ]]; then
       ((j++))
       continue
     fi
@@ -222,7 +222,7 @@ _term_title_last_arg() {
 
   while ((j < n)); do
     tok="${_term_title_tokens[j]}"
-    if ((! after_dd)) && [[ "$tok" == "--" ]]; then
+    if ((! after_dd)) && [[ $tok == "--" ]]; then
       after_dd=1
       ((j++))
       continue
@@ -231,7 +231,7 @@ _term_title_last_arg() {
       ((j += 2))
       continue
     fi
-    if ((! after_dd)) && [[ "$tok" == -* ]]; then
+    if ((! after_dd)) && [[ $tok == -* ]]; then
       ((j++))
       continue
     fi
@@ -242,16 +242,16 @@ _term_title_last_arg() {
 
   _term_title_arg="$found"
   _term_title_arg_idx="$found_idx"
-  [[ -n "$found" ]]
+  [[ -n $found ]]
 }
 
 # Extract a short display basename for file/path arguments.
 _term_title_basename() {
   local p="$1"
-  while [[ "$p" == */ && "$p" != "/" ]]; do
+  while [[ $p == */ && $p != "/" ]]; do
     p="${p%/}"
   done
-  if [[ "$p" == "/" ]]; then
+  if [[ $p == "/" ]]; then
     _term_title_arg="/"
   else
     _term_title_arg="${p##*/}"
@@ -273,7 +273,7 @@ _term_title_format_cmd() {
   while ((idx < n)); do
     tok="${_term_title_tokens[idx]}"
 
-    if [[ "$tok" == [A-Za-z_]*=* ]]; then
+    if [[ $tok == [A-Za-z_]*=* ]]; then
       ((idx++))
       continue
     fi
@@ -454,7 +454,7 @@ _term_title_format_cmd() {
   done
 
   if ((idx >= n)); then
-    if [[ -n "$last_wrapper" ]]; then
+    if [[ -n $last_wrapper ]]; then
       _term_title_out="${prefix}${last_wrapper}"
       return 0
     fi
@@ -463,8 +463,8 @@ _term_title_format_cmd() {
 
   tok="${_term_title_tokens[idx]}"
   # Never treat an unparsed multi-word string as an executable name.
-  if [[ "$tok" == *[[:space:]]* ]] && [[ ! -x "$tok" ]]; then
-    if [[ -n "$prefix" ]]; then
+  if [[ $tok == *[[:space:]]* ]] && [[ ! -x $tok ]]; then
+    if [[ -n $prefix ]]; then
       _term_title_out="${prefix% }"
       return 0
     fi
@@ -482,7 +482,7 @@ _term_title_format_cmd() {
 
   # Skip instant/trivial shell builtins and directory/listing noise
   # (unless wrapped in `watch`, which runs continuously).
-  if [[ -z "$prefix" ]]; then
+  if [[ -z $prefix ]]; then
     case "$prog" in
       cd | z | zi | pushd | popd | pwd | clear | cls | ls | eza | ll | la | l | lt | \
         true | false | : | echo | printf | export | unset | alias | unalias | \
@@ -511,13 +511,13 @@ _term_title_format_cmd() {
       remote=""
       while ((j < n)); do
         tok="${_term_title_tokens[j]}"
-        if [[ "$tok" != -* && "$tok" == *:* && "$tok" != *://* ]]; then
+        if [[ $tok != -* && $tok == *:* && $tok != *://* ]]; then
           remote="${tok%%:*}"
           break
         fi
         ((j++))
       done
-      if [[ -n "$remote" ]]; then
+      if [[ -n $remote ]]; then
         title="${prog} ${remote}"
       elif _term_title_first_arg "$idx" "-P|-F|-i|-o|-e|--rsh|--exclude|--include"; then
         _term_title_basename "$_term_title_arg"
@@ -538,7 +538,7 @@ _term_title_format_cmd() {
         esac
         if _term_title_first_arg "$((_term_title_arg_idx + 1))" "$val_flags"; then
           target="$_term_title_arg"
-          if [[ "$target" == /* || "$target" == .* ]]; then
+          if [[ $target == /* || $target == .* ]]; then
             _term_title_basename "$target"
             target="$_term_title_arg"
           fi
@@ -557,7 +557,7 @@ _term_title_format_cmd() {
         sub="$_term_title_arg"
         if _term_title_first_arg "$((_term_title_arg_idx + 1))" "$val_flags"; then
           target="$_term_title_arg"
-          if [[ "$target" == /* || "$target" == .* ]]; then
+          if [[ $target == /* || $target == .* ]]; then
             _term_title_basename "$target"
             target="$_term_title_arg"
           fi
@@ -572,7 +572,7 @@ _term_title_format_cmd() {
 
     terraform | tofu)
       short="$prog"
-      [[ "$prog" == "terraform" ]] && short="tf"
+      [[ $prog == "terraform" ]] && short="tf"
       if _term_title_first_arg "$idx"; then
         sub="$_term_title_arg"
         case "$sub" in
@@ -753,7 +753,7 @@ _term_title_format_cmd() {
     ansible-playbook | ansible)
       val_flags="-i|--inventory|-l|--limit|-t|--tags|--skip-tags|-e|--extra-vars|-u|--user|--private-key|-f|--forks|--vault-password-file|--vault-id|--become-user|--become-password-file|--connection-password-file|-c|--connection|-M|--module-path"
       if _term_title_first_arg "$idx" "$val_flags"; then
-        if [[ "$prog" == "ansible-playbook" ]]; then
+        if [[ $prog == "ansible-playbook" ]]; then
           _term_title_basename "$_term_title_arg"
           title="ansible ${_term_title_arg}"
         else
@@ -811,13 +811,13 @@ _term_title_format_cmd() {
       mod=""
       while ((j < n)); do
         tok="${_term_title_tokens[j]}"
-        if [[ "$tok" == "-m" && $((j + 1)) -lt n ]]; then
+        if [[ $tok == "-m" && $((j + 1)) -lt n ]]; then
           mod="${_term_title_tokens[j + 1]}"
           break
         fi
         ((j++))
       done
-      if [[ -n "$mod" ]]; then
+      if [[ -n $mod ]]; then
         title="${prog} -m ${mod}"
       elif _term_title_first_arg "$idx" "-c|-e|-I|-r|-W|-X"; then
         _term_title_basename "$_term_title_arg"
@@ -850,7 +850,7 @@ _term_title_format_cmd() {
     man | tldr | cheat)
       if _term_title_first_arg "$idx"; then
         target="$_term_title_arg"
-        if [[ "$prog" == "man" && "$target" == [1-9] ]] &&
+        if [[ $prog == "man" && $target == [1-9] ]] &&
           _term_title_first_arg "$((_term_title_arg_idx + 1))"; then
           target="$_term_title_arg"
         fi
@@ -897,8 +897,8 @@ _term_title_format_cmd() {
       # (e.g. `mycli --token SECRET run`).
       if ((idx < n)); then
         target="${_term_title_tokens[idx]}"
-        if [[ "$target" != -* && "$target" != [A-Za-z_]*=* && "$target" != *://* && "$target" != *:* ]]; then
-          [[ "$target" == */* ]] && {
+        if [[ $target != -* && $target != [A-Za-z_]*=* && $target != *://* && $target != *:* ]]; then
+          [[ $target == */* ]] && {
             _term_title_basename "$target"
             target="$_term_title_arg"
           }
@@ -929,8 +929,8 @@ _term_title_is_prompt_cmd() {
       ;;
   esac
 
-  [[ -n "$pc" ]] || return 1
-  [[ "$cmd" == "$pc" ]] && return 0
+  [[ -n $pc ]] || return 1
+  [[ $cmd == "$pc" ]] && return 0
 
   pc="${pc//$'\n'/;}"
   local IFS=';'
@@ -939,7 +939,7 @@ _term_title_is_prompt_cmd() {
   for part in "${parts[@]}"; do
     part="${part#"${part%%[![:space:]]*}"}"
     part="${part%"${part##*[![:space:]]}"}"
-    [[ "$cmd" == "$part" ]] && return 0
+    [[ $cmd == "$part" ]] && return 0
   done
   return 1
 }
@@ -966,7 +966,7 @@ _term_title_preexec() {
   fi
 
   # Do not fire or disarm during readline completions or bind -x widgets (fzf).
-  if [[ -n "${COMP_LINE+x}" || -n "${READLINE_LINE+x}" ]]; then
+  if [[ -n ${COMP_LINE+x} || -n ${READLINE_LINE+x} ]]; then
     : "$prev_last_arg"
     return 0
   fi
@@ -974,9 +974,9 @@ _term_title_preexec() {
   _term_title_armed=0
 
   local cmd="${BASH_COMMAND:-}"
-  if [[ -n "$cmd" ]] && ! _term_title_is_prompt_cmd "$cmd"; then
+  if [[ -n $cmd ]] && ! _term_title_is_prompt_cmd "$cmd"; then
     _term_title_out=""
-    if _term_title_format_cmd "$cmd" && [[ -n "$_term_title_out" ]]; then
+    if _term_title_format_cmd "$cmd" && [[ -n $_term_title_out ]]; then
       _term_title_emit "$_term_title_out"
     fi
   fi
@@ -985,8 +985,8 @@ _term_title_preexec() {
 }
 
 # Register precmd (idempotent across re-sourcing ~/.bashrc).
-if [[ "${PROMPT_COMMAND-}" != *"_term_title_precmd"* ]] &&
-  [[ "${STARSHIP_PROMPT_COMMAND-}" != *"_term_title_precmd"* ]]; then
+if [[ ${PROMPT_COMMAND-} != *"_term_title_precmd"* ]] &&
+  [[ ${STARSHIP_PROMPT_COMMAND-} != *"_term_title_precmd"* ]]; then
   PROMPT_COMMAND="${PROMPT_COMMAND:+${PROMPT_COMMAND};}_term_title_precmd"
 fi
 
@@ -994,7 +994,7 @@ fi
 # completions, or bind -x widgets). On bash < 4.4, fall back to arming in precmd.
 if ((BASH_VERSINFO[0] > 4 || (BASH_VERSINFO[0] == 4 && BASH_VERSINFO[1] >= 4))); then
   _term_title_use_ps0=1
-  if [[ "${PS0-}" != *"_term_title_armed"* ]]; then
+  if [[ ${PS0-} != *"_term_title_armed"* ]]; then
     # shellcheck disable=SC2016
     PS0='${_term_title_armed:$((_term_title_armed=1,0)):0}'"${PS0-}"
   fi
@@ -1002,7 +1002,7 @@ fi
 
 # Register DEBUG trap once (must happen before starship init bash on bash < 4.4).
 _term_title_debug_trap="$(trap -p DEBUG)"
-if [[ "$_term_title_debug_trap" != *"_term_title_preexec"* ]]; then
+if [[ $_term_title_debug_trap != *"_term_title_preexec"* ]]; then
   trap '_term_title_preexec "$_"' DEBUG
 fi
 unset _term_title_debug_trap
