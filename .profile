@@ -99,6 +99,11 @@ if [ "${TERM}" != 'dumb' ]; then
 fi
 export BAT_THEME='Dracula'
 
+# ripgrep — global configuration file (rg does not read one automatically)
+if [ -r "${XDG_CONFIG_HOME}/ripgrep/config" ]; then
+  export RIPGREP_CONFIG_PATH="${XDG_CONFIG_HOME}/ripgrep/config"
+fi
+
 # enable cheat syntax highlighting
 export CHEATCOLORS=true
 

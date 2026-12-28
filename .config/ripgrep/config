@@ -1,0 +1,24 @@
+# Global ripgrep defaults (loaded via RIPGREP_CONFIG_PATH in ~/.profile)
+# Keep flags safe for non-interactive consumers (Vim :grep, Neovim grug-far,
+# todo-comments, fzf fallback): avoid --hyperlink-format, --heading, or low
+# --max-columns limits that truncate normal lines.
+
+# Case-insensitive unless the pattern contains uppercase letters
+--smart-case
+
+# Search hidden dotfiles (.github/, .config/, ...) while skipping .git metadata
+--hidden
+--glob=!.git
+
+# Guard against minified bundles / base64 blobs without truncating normal lines
+# (matches fzf-lua's 4096-byte default)
+--max-columns=4096
+--max-columns-preview
+
+# ANSI colors (mapped to Dracula in Ghostty and portable over SSH)
+--colors=path:fg:magenta
+--colors=path:style:bold
+--colors=line:fg:green
+--colors=column:fg:yellow
+--colors=match:fg:red
+--colors=match:style:bold
